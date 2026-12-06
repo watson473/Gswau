@@ -153,6 +153,8 @@ function ThemeSync() {
   return null;
 }
 
+const barePaths = new Set(["/join", "/join/"]);
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (st) => st.location.pathname });
@@ -162,6 +164,19 @@ function RootComponent() {
   if (lastPath.current !== pathname) {
     lastPath.current = pathname;
     navigated.current = true;
+  }
+
+  // Offer pages for social posts get a bare layout: no header, footer or menus to click away to.
+  if (barePaths.has(pathname)) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <I18nProvider locale={defaultLocale}>
+          <main className="font-sans">
+            <Outlet />
+          </main>
+        </I18nProvider>
+      </QueryClientProvider>
+    );
   }
 
   return (

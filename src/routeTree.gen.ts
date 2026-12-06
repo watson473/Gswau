@@ -17,6 +17,7 @@ import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as CoachingRouteImport } from './routes/coaching'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -78,6 +79,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembershipRoute = MembershipRouteImport.update({
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/join': typeof JoinRoute
   '/membership': typeof MembershipRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -238,6 +245,7 @@ export interface FileRoutesByTo {
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/join': typeof JoinRoute
   '/membership': typeof MembershipRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -272,6 +280,7 @@ export interface FileRoutesById {
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/join': typeof JoinRoute
   '/membership': typeof MembershipRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -306,6 +315,7 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/contact'
     | '/faq'
+    | '/join'
     | '/membership'
     | '/pricing'
     | '/privacy'
@@ -338,6 +348,7 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/contact'
     | '/faq'
+    | '/join'
     | '/membership'
     | '/pricing'
     | '/privacy'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/contact'
     | '/faq'
+    | '/join'
     | '/membership'
     | '/pricing'
     | '/privacy'
@@ -405,6 +417,7 @@ export interface RootRouteChildren {
   CoachingRoute: typeof CoachingRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  JoinRoute: typeof JoinRoute
   MembershipRoute: typeof MembershipRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -481,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/membership': {
@@ -684,6 +704,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoachingRoute: CoachingRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  JoinRoute: JoinRoute,
   MembershipRoute: MembershipRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
