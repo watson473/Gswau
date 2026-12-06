@@ -78,7 +78,8 @@ const SUPABASE_OBJECT = "/storage/v1/object/public/";
 const SUPABASE_RENDER = "/storage/v1/render/image/public/";
 
 // Supabase image transforms, or a smaller Unsplash URL. Other hosts are unchanged.
-// Pass a height too for a cropped box: with a width alone Supabase keeps the full height.
+// Pass a height too for a cropped box. With a width alone the image is scaled to that width
+// ("contain"): Supabase's "cover" keeps the full height then and cuts the sides off.
 export function imageSrc(url: string, width: number, height?: number) {
   if (url.includes("images.unsplash.com")) {
     const parsed = new URL(url);
@@ -97,7 +98,7 @@ export function imageSrc(url: string, width: number, height?: number) {
   params.set("width", String(width));
   if (height) params.set("height", String(height));
   params.set("quality", "60");
-  params.set("resize", "cover");
+  params.set("resize", height ? "cover" : "contain");
   return `${rendered}?${params.toString()}`;
 }
 

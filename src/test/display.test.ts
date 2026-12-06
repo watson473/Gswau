@@ -62,7 +62,11 @@ describe("Dates and images", () => {
   it("asks Supabase to resize a cover and leaves other hosts alone", () => {
     const cover = "https://example.supabase.co/storage/v1/object/public/covers/the-price-shift.jpg";
     expect(imageSrc(cover, 640)).toBe(
-      "https://example.supabase.co/storage/v1/render/image/public/covers/the-price-shift.jpg?width=640&quality=60&resize=cover",
+      "https://example.supabase.co/storage/v1/render/image/public/covers/the-price-shift.jpg?width=640&quality=60&resize=contain",
+    );
+    // A width alone must scale, not crop: "cover" would keep the full height and cut the sides.
+    expect(imageSrc(cover, 480, 480)).toBe(
+      "https://example.supabase.co/storage/v1/render/image/public/covers/the-price-shift.jpg?width=480&height=480&quality=60&resize=cover",
     );
     expect(imageSrc("https://cdn.example.com/art.jpg", 640)).toBe(
       "https://cdn.example.com/art.jpg",
