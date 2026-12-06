@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InfoPage } from "@/components/InfoPage";
 import { pageMeta } from "@/lib/share";
-import { contact, policiesUpdated } from "@/lib/site";
+import { contact, refundPolicyUpdated } from "@/lib/site";
 
 export const Route = createFileRoute("/refunds")({
   head: () =>
@@ -11,17 +11,23 @@ export const Route = createFileRoute("/refunds")({
 
 function Refunds() {
   return (
-    <InfoPage eyebrow="The Company" title="Refund Policy" updated={policiesUpdated}>
+    <InfoPage eyebrow="The Company" title="Refund Policy" updated={refundPolicyUpdated}>
       <p>
         We want you to be happy with what you buy from GSWAU. This policy explains when a refund is
         possible. Payments are processed by Gumroad, and any refund is returned to the payment
         method you used.
       </p>
 
+      <h2>Our 30-day promise for members</h2>
+      <p>
+        If GSWAU doesn't help you in your first 30 days of membership, tell us and we'll refund you.
+        One refund per person.
+      </p>
+
       <h2>Audiobooks and other single purchases</h2>
       <p>
-        Audiobooks and other digital products can be accessed as soon as you buy them, so all sales
-        are final. We will give a refund only if:
+        Audiobooks and other digital products bought on their own can be accessed as soon as you buy
+        them, so we refund them only if:
       </p>
       <ul>
         <li>you were charged more than once for the same purchase, or</li>
@@ -31,9 +37,9 @@ function Refunds() {
       <h2>Membership</h2>
       <p>
         You can cancel your membership at any time. After you cancel, you keep access until the end
-        of the month or year you have already paid for, and you will not be charged again.
-        Membership payments that have already been made are not refunded, including for any unused
-        part of a month or year.
+        of the month or year you have already paid for, and you will not be charged again. Apart
+        from the 30-day promise above, membership payments that have already been made are not
+        refunded, including for any unused part of a month or year.
       </p>
 
       <h2>How to ask for a refund</h2>
