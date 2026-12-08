@@ -39,8 +39,11 @@ function Join() {
   const { data: course } = useSuspenseQuery(productQuery(courseSlug));
   const checkoutUrl = taggedCheckoutUrl(settings.monthlyUrl, tags);
 
+  // The page is navy and gold in both light and dark mode. `.navy-glow` sets background-image and,
+  // being unlayered CSS, wins over the `bg-navy-gradient` utility, so the navy comes from a fixed
+  // background colour under the glow. Without it light mode showed ivory text on the ivory body.
   return (
-    <div className="bg-navy-gradient navy-glow min-h-screen text-primary-foreground">
+    <div className="bg-navy-gradient navy-glow min-h-screen bg-[oklch(0.14_0.048_262)] text-primary-foreground [color-scheme:dark]">
       <div className="mx-auto flex max-w-md flex-col items-center px-5 pb-14 pt-8 text-center">
         <Logo size={44} />
 
