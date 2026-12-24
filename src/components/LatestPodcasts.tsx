@@ -23,18 +23,15 @@ export function LatestPodcasts({ episodes }: { episodes: PodcastEpisode[] }) {
     [formatEpisodeDate(e.publishedAt, locale), e.durationLabel].filter(Boolean).join(" · ");
 
   return (
-    <section className="navy-glow bg-navy-deep py-14 text-primary-foreground sm:py-20">
+    <section className="section-gray py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-gold" />
-          <span className="eyebrow text-gold">{podcastName}</span>
-        </div>
+        <div className="eyebrow text-gold">{podcastName}</div>
         <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
           <GoldText text={t("home.podcast.title")} />
         </h2>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[3fr_2fr]">
-          <div className="glow-card flex flex-col justify-center rounded-xl p-5 sm:p-6">
+          <div className="tile flex flex-col justify-center rounded-2xl p-5 sm:p-8">
             {current ? (
               <>
                 <div className="eyebrow text-gold">
@@ -44,7 +41,7 @@ export function LatestPodcasts({ episodes }: { episodes: PodcastEpisode[] }) {
                   <span>{current.title}</span>
                   {isNewlyPublished(current.publishedAt) && <NewBadge />}
                 </h3>
-                <p className="mt-1 text-sm text-primary-foreground/60">{meta(current)}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{meta(current)}</p>
                 <EpisodePlayer
                   url={current.audioUrl}
                   title={current.title}
@@ -67,14 +64,14 @@ export function LatestPodcasts({ episodes }: { episodes: PodcastEpisode[] }) {
 
           {others.length > 0 && (
             <div>
-              <div className="eyebrow text-primary-foreground/60">{t("home.podcast.more")}</div>
-              <ul className="mt-4 divide-y divide-gold/15 border-y border-gold/15">
+              <div className="eyebrow text-muted-foreground">{t("home.podcast.more")}</div>
+              <ul className="mt-4 divide-y divide-border border-y border-border">
                 {others.map((e) => (
                   <li key={e.id}>
                     <button
                       type="button"
                       onClick={() => setSelectedId(e.id)}
-                      className="group flex w-full items-center gap-4 rounded-md py-4 text-left transition hover:bg-gold/5"
+                      className="group flex w-full items-center gap-4 rounded-md py-4 text-left transition hover:bg-secondary"
                     >
                       {e.image ? (
                         <img
@@ -84,10 +81,10 @@ export function LatestPodcasts({ episodes }: { episodes: PodcastEpisode[] }) {
                           height={64}
                           loading="lazy"
                           decoding="async"
-                          className="h-16 w-16 shrink-0 rounded-md object-cover ring-1 ring-gold/20"
+                          className="h-16 w-16 shrink-0 rounded-md object-cover"
                         />
                       ) : (
-                        <span className="h-16 w-16 shrink-0 rounded-md bg-white/5 ring-1 ring-gold/20" />
+                        <span className="h-16 w-16 shrink-0 rounded-md bg-secondary" />
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -96,13 +93,11 @@ export function LatestPodcasts({ episodes }: { episodes: PodcastEpisode[] }) {
                           </span>
                           {isNewlyPublished(e.publishedAt) && <NewBadge />}
                         </span>
-                        <span className="mt-1 block text-xs text-primary-foreground/60">
-                          {meta(e)}
-                        </span>
+                        <span className="mt-1 block text-xs text-muted-foreground">{meta(e)}</span>
                       </span>
                       <span
                         aria-label={t("home.podcast.play", { title: e.title })}
-                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold-gradient text-navy-deep transition group-hover:brightness-110"
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold-fill text-on-gold transition group-hover:brightness-110"
                       >
                         <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4" aria-hidden="true">
                           <path d="M8 5v14l11-7z" fill="currentColor" />
@@ -117,7 +112,7 @@ export function LatestPodcasts({ episodes }: { episodes: PodcastEpisode[] }) {
         </div>
 
         <div className="mt-12 text-center">
-          <Link to="/podcast" className="btn-gold !rounded-full">
+          <Link to="/podcast" className="btn-gold">
             {t("home.podcast.listenAll")}
           </Link>
         </div>

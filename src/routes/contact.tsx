@@ -40,18 +40,12 @@ function Contact() {
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <a
-          href={contact.phoneHref}
-          className="rounded-lg border border-border bg-card p-5 !no-underline shadow-card"
-        >
-          <div className="eyebrow text-crimson">Phone</div>
+        <a href={contact.phoneHref} className="rounded-2xl bg-card p-5 !no-underline">
+          <div className="eyebrow text-gold">Phone</div>
           <div className="mt-2 text-xl font-semibold text-foreground">{contact.phone}</div>
         </a>
-        <a
-          href={`mailto:${contact.email}`}
-          className="rounded-lg border border-border bg-card p-5 !no-underline shadow-card"
-        >
-          <div className="eyebrow text-crimson">Email</div>
+        <a href={`mailto:${contact.email}`} className="rounded-2xl bg-card p-5 !no-underline">
+          <div className="eyebrow text-gold">Email</div>
           <div className="mt-2 break-all text-xl font-semibold text-foreground">
             {contact.email}
           </div>

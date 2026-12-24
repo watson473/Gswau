@@ -22,10 +22,10 @@ function Coaching() {
         library one title at a time.
       </p>
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link to="/pricing" className="btn-gold !no-underline !text-navy-deep">
+        <Link to="/pricing" className="btn-gold !no-underline !text-on-gold">
           See membership
         </Link>
-        <Link to="/library" className="btn-ghost !no-underline !text-foreground">
+        <Link to="/library" className="btn-ghost !no-underline">
           Browse the library
         </Link>
       </div>

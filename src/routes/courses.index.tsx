@@ -76,7 +76,7 @@ function Programs() {
   const courses = data.filter((p) => p.type === "course");
   const featured = data.filter((p) => p.is_featured && p.type !== "course");
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
+    <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
       <Eyebrow>Watch</Eyebrow>
       <h1 className="mt-3 text-5xl font-semibold">Courses</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted-foreground">

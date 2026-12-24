@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { author } from "@/lib/catalog";
@@ -28,14 +28,14 @@ export const Route = createFileRoute("/videos/")({
 function Videos() {
   const { data } = useSuspenseQuery(videosQuery);
   return (
-    <div className="dark min-h-[60vh] bg-navy-deep text-white">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+    <div className="min-h-[60vh]">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24 sm:py-24">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="font-sans text-4xl font-bold tracking-tight sm:text-5xl">
               Latest <span className="text-gold">Videos</span>
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-white/55">
+            <p className="mt-2 max-w-xl text-lg text-muted-foreground">
               Long lessons for barbers and hairstylists, from the chair to the numbers.
             </p>
           </div>
@@ -43,7 +43,7 @@ function Videos() {
             href={youtubeChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-gold/50 px-5 py-2.5 font-sans text-sm font-semibold text-white shadow-[0_0_24px_-6px_var(--gold)] transition hover:border-gold"
+            className="btn-ghost shrink-0"
           >
             View all videos
           </a>
@@ -57,7 +57,7 @@ function Videos() {
 function VideoList({ videos }: { videos: YoutubeVideo[] }) {
   if (videos.length === 0) {
     return (
-      <p className="mt-12 text-sm text-white/55">
+      <p className="mt-12 text-sm text-muted-foreground">
         Long lessons will appear here as they are published.
       </p>
     );
@@ -101,7 +101,7 @@ function BigCard({ video, featured = false }: { video: YoutubeVideo; featured?: 
   return (
     <VideoCard video={video}>
       <h2
-        className={`mt-4 font-sans font-bold leading-snug text-white ${
+        className={`mt-4 font-sans font-bold leading-snug ${
           featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
         }`}
       >
@@ -114,7 +114,7 @@ function BigCard({ video, featured = false }: { video: YoutubeVideo; featured?: 
 function SmallCard({ video }: { video: YoutubeVideo }) {
   return (
     <VideoCard video={video} compact>
-      <h2 className="min-w-0 font-sans text-base font-bold leading-snug text-white sm:text-lg">
+      <h2 className="min-w-0 font-sans text-base font-bold leading-snug sm:text-lg">
         <Title video={video} />
       </h2>
     </VideoCard>
@@ -153,20 +153,18 @@ function VideoCard({
         <button
           type="button"
           onClick={play}
-          className="group absolute inset-0"
+          className="group absolute inset-0 overflow-hidden rounded-xl"
           aria-label={`Watch here: ${video.title}`}
         >
-          <img
-            src={youtubeThumbnailUrl(video.id)}
-            alt=""
-            width={compact ? 320 : 1280}
-            height={compact ? 180 : 720}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
+          <Thumbnail id={video.id} />
+          {/* Thumbnails have a square frame drawn into the picture, which rounding cuts at the
+              corners. The scale above trims it and this outline follows the curve instead. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-xl border-2 border-foreground dark:border-border"
           />
           <span className="absolute inset-0 grid place-items-center">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-gradient text-navy-deep shadow-lg transition group-hover:brightness-110">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-fill text-on-gold shadow-lg transition group-hover:brightness-110">
               <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6" aria-hidden="true">
                 <path d="M8 5v14l11-7z" fill="currentColor" />
               </svg>
@@ -178,14 +176,14 @@ function VideoCard({
   );
   const actions = (
     <div className="mt-4 flex flex-wrap gap-3">
-      <button type="button" onClick={play} className="btn-gold !rounded-full !px-4 !py-2 text-sm">
+      <button type="button" onClick={play} className="btn-gold !px-4 !py-2 text-sm">
         Watch here
       </button>
       <a
         href={youtubeWatchUrl(video.id)}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-ghost !rounded-full !px-4 !py-2 text-sm"
+        className="btn-ghost !px-4 !py-2 text-sm"
       >
         Watch on YouTube
       </a>
@@ -210,6 +208,29 @@ function VideoCard({
       {children}
       {actions}
     </article>
+  );
+}
+
+// Starts with the full-size picture so it stays sharp, and drops to the standard one when YouTube
+// has no full-size version. In that case YouTube answers with a 120 pixel gray placeholder.
+function Thumbnail({ id }: { id: string }) {
+  const [size, setSize] = useState<"max" | "standard">("max");
+  const check = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth <= 120) setSize("standard");
+  }, []);
+  return (
+    <img
+      ref={check}
+      src={youtubeThumbnailUrl(id, size)}
+      alt=""
+      width={1280}
+      height={720}
+      loading="lazy"
+      decoding="async"
+      onLoad={(event) => check(event.currentTarget)}
+      onError={() => setSize("standard")}
+      className="h-full w-full scale-[1.02] object-cover"
+    />
   );
 }
 

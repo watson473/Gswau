@@ -85,9 +85,8 @@ function Index() {
     { key: "home.trust.posts", count: posts.length },
   ].filter((s) => s.count > 0);
 
-  // The whole homepage is navy and gold whichever theme is saved: the .dark tokens apply inside.
   return (
-    <div className="dark bg-navy-deep text-foreground">
+    <div>
       <Hero book={phoneBook} courses={courses} episodes={episodes} />
       <TrustStrip stats={stats} />
       <ResourcesAndNewest newest={newest} />
@@ -96,7 +95,7 @@ function Index() {
       <LatestPodcasts episodes={episodes} />
 
       {testimonials.length > 0 && (
-        <section className="bg-navy-deep py-14 sm:py-20">
+        <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
             <SectionHead eyebrow={t("home.reviews.eyebrow")} title={t("home.reviews.title")} />
             <div
@@ -105,7 +104,7 @@ function Index() {
               }`}
             >
               {testimonials.map((r) => (
-                <blockquote key={r.id} className="glow-card glow-card-hover rounded-xl p-6">
+                <blockquote key={r.id} className="tile tile-hover rounded-2xl p-6">
                   <Stars n={r.rating} />
                   <p className="mt-3 font-display text-xl italic">“{r.quote}”</p>
                   <footer className="mt-3 text-sm text-muted-foreground">
@@ -119,7 +118,7 @@ function Index() {
         </section>
       )}
 
-      <section className="navy-glow bg-navy-deep py-14 sm:py-20">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-5">
           <div className="text-center">
             <div className="eyebrow text-gold">{t("home.pricing.eyebrow")}</div>
@@ -133,15 +132,15 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-navy-deep px-4 pt-10 sm:pt-14">
-        <div className="glow-card mx-auto flex max-w-6xl flex-col gap-5 rounded-2xl px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-10">
+      <section className="section-gray px-5 py-16 sm:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-3xl font-semibold sm:text-4xl">
               <GoldText text={t("home.calc.title")} />
             </h2>
             <p className="mt-2 text-muted-foreground">{t("home.calc.line")}</p>
           </div>
-          <Link to="/calculator" className="btn-ghost shrink-0 !rounded-full">
+          <Link to="/calculator" className="btn-ghost shrink-0">
             {t("home.cta.calculator")}
           </Link>
         </div>
@@ -162,10 +161,7 @@ function SectionHead({
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-gold" />
-          <span className="eyebrow text-gold">{eyebrow}</span>
-        </div>
+        <div className="eyebrow text-gold">{eyebrow}</div>
         <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
           <GoldText text={title} />
         </h2>
@@ -186,22 +182,21 @@ function Hero({
 }) {
   const { t } = useT();
   return (
-    <section className="relative overflow-hidden bg-navy-gradient">
-      <HeroLines />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[1.15fr_auto_0.85fr] lg:items-center lg:gap-10 lg:py-24">
+    <section className="overflow-hidden">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 sm:py-24 lg:grid-cols-[1.15fr_auto_0.85fr] lg:items-center lg:gap-14 lg:py-32">
         <div data-no-reveal>
           <div className="eyebrow text-gold">{t("home.hero.eyebrow")}</div>
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.02] sm:text-7xl lg:text-[4.5rem]">
+          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
             <GoldText text={t("home.hero.welcome")} />
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/85 sm:text-xl">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground sm:text-xl">
             <GoldText text={t("home.hero.line")} />
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link to="/pricing" className="btn-gold !rounded-full">
+            <Link to="/pricing" className="btn-gold">
               {t("home.cta.membership")}
             </Link>
-            <Link to="/about" className="btn-ghost !rounded-full">
+            <Link to="/about" className="btn-ghost">
               {t("home.cta.learnMore")}
             </Link>
           </div>
@@ -211,19 +206,19 @@ function Hero({
         <HeroShowcase book={book} courses={courses} episodes={episodes} />
 
         <div data-no-reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <Link to="/courses" className="glow-card group block rounded-xl p-6">
+          <Link to="/courses" className="tile group block rounded-2xl p-6">
             <GraduationCap className="h-7 w-7 text-gold" aria-hidden="true" />
             <h2 className="mt-3 text-2xl font-semibold transition group-hover:text-gold">
               {t("home.tile.invest.title")}
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-primary-foreground/75">
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               {t("home.tile.invest.body", { author: author.name })}
             </p>
           </Link>
-          <div className="glow-card glow-card-hover rounded-xl p-6">
+          <div className="tile tile-hover rounded-2xl p-6">
             <Mic className="h-7 w-7 text-gold" aria-hidden="true" />
             <h2 className="mt-3 text-2xl font-semibold">{t("home.tile.content.title")}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-primary-foreground/75">
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               {t("home.tile.content.body")}
             </p>
             <div className="mt-3 flex gap-5 text-sm font-semibold text-gold">
@@ -243,65 +238,27 @@ function Hero({
   );
 }
 
-// Soft lines of light behind the hero: blurred wide strokes under thin ones. The blur is drawn once
-// and only the whole layer's opacity animates, so it stays smooth on a phone.
-function HeroLines() {
-  const paths = [
-    "M-60 520C260 360 420 610 760 420S1240 120 1660 300",
-    "M-60 180C240 320 520 90 820 240S1300 520 1660 380",
-    "M-60 640C340 560 620 720 980 560S1420 440 1660 560",
-  ];
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1600 700"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-      className="hero-lines pointer-events-none absolute inset-0 h-full w-full"
-    >
-      <defs>
-        <linearGradient id="hero-line-gold" x1="0" x2="1">
-          <stop offset="0" stopColor="var(--gold)" stopOpacity="0" />
-          <stop offset="0.5" stopColor="var(--gold)" stopOpacity="0.6" />
-          <stop offset="1" stopColor="var(--gold)" stopOpacity="0" />
-        </linearGradient>
-        <filter id="hero-line-blur" x="-5%" y="-30%" width="110%" height="160%">
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-      </defs>
-      <g filter="url(#hero-line-blur)" opacity="0.5">
-        {paths.map((d) => (
-          <path key={d} d={d} stroke="url(#hero-line-gold)" strokeWidth="12" />
-        ))}
-      </g>
-      {paths.map((d) => (
-        <path key={d} d={d} stroke="url(#hero-line-gold)" strokeWidth="1" />
-      ))}
-    </svg>
-  );
-}
-
 function TrustStrip({ stats }: { stats: { key: string; count: number }[] }) {
   const { t } = useT();
   const middle = Math.ceil(stats.length / 2);
   const stat = (s: { key: string; count: number }) => (
     <div key={s.key} className="text-center">
-      <div className="font-display text-4xl font-semibold leading-none text-gold">{s.count}</div>
-      <div className="mt-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/70">
-        {t(s.key, { count: s.count })}
+      <div className="font-display text-4xl font-semibold leading-none text-gold-display">
+        {s.count}
       </div>
+      <div className="mt-1 text-sm text-muted-foreground">{t(s.key, { count: s.count })}</div>
     </div>
   );
   return (
-    <section className="border-y border-gold/20 bg-navy-deep">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-x-6 gap-y-6 px-5 py-8 lg:flex lg:justify-between">
+    <section className="section-gray">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-x-6 gap-y-8 px-5 py-12 lg:flex lg:justify-between">
         <div className="order-2 col-span-2 grid grid-cols-2 gap-6 lg:order-none lg:flex lg:gap-12">
           {stats.slice(0, middle).map(stat)}
         </div>
         <div className="order-1 col-span-2 flex justify-center lg:order-none">
           <Link
             to="/calculator"
-            className="group inline-flex min-h-11 max-w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-gold-gradient px-6 py-3 text-center text-sm font-bold leading-snug text-navy-deep shadow-[0_0_34px_-8px_var(--gold)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_44px_-4px_var(--gold)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0"
+            className="group inline-flex min-h-11 max-w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-gold-fill px-6 py-3 text-center text-sm font-semibold leading-snug text-on-gold transition duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             {memberPhotos.length > 0 && (
               <span className="hidden shrink-0 -space-x-2 sm:flex">
@@ -313,7 +270,7 @@ function TrustStrip({ stats }: { stats: { key: string; count: number }[] }) {
                     width={28}
                     height={28}
                     loading="lazy"
-                    className="h-7 w-7 rounded-full object-cover ring-2 ring-navy-deep"
+                    className="h-7 w-7 rounded-full object-cover ring-2 ring-background"
                   />
                 ))}
               </span>
@@ -346,9 +303,9 @@ function ResourcesAndNewest({ newest }: { newest: Product[] }) {
     { to: "/blog", key: "home.resources.blog", Icon: Newspaper },
   ] as const;
   return (
-    <section className="navy-glow bg-navy-deep py-14 sm:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[300px_1fr] lg:items-start">
-        <aside className="glow-card rounded-2xl p-6 lg:sticky lg:top-24">
+    <section className="py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[300px_1fr] lg:items-start">
+        <aside className="tile rounded-2xl p-6 lg:sticky lg:top-24">
           <h2 className="text-3xl font-semibold leading-tight">
             <GoldText text={t("home.resources.title")} />
           </h2>
@@ -357,9 +314,9 @@ function ResourcesAndNewest({ newest }: { newest: Product[] }) {
               <li key={key}>
                 <Link
                   to={to}
-                  className="group flex items-center gap-3 rounded-lg px-2 py-2.5 font-semibold transition hover:bg-gold/10 hover:text-gold"
+                  className="group flex items-center gap-3 rounded-lg px-2 py-2.5 font-semibold transition hover:bg-secondary hover:text-gold"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-gold ring-1 ring-gold/40 transition group-hover:bg-gold group-hover:text-navy-deep">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-background text-gold transition group-hover:bg-gold-fill group-hover:text-on-gold">
                     <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
@@ -370,7 +327,7 @@ function ResourcesAndNewest({ newest }: { newest: Product[] }) {
                     <span className="whitespace-nowrap">{t(key)}</span>
                   </span>
                   <ChevronRight
-                    className="h-4 w-4 text-gold/70 transition-transform group-hover:translate-x-1"
+                    className="h-4 w-4 text-gold transition-transform group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </Link>
@@ -384,12 +341,12 @@ function ResourcesAndNewest({ newest }: { newest: Product[] }) {
             eyebrow={t("home.newest.eyebrow")}
             title={t("home.newest.title")}
             action={
-              <Link to="/library" className="btn-ghost shrink-0 !rounded-full !py-2.5">
+              <Link to="/library" className="btn-ghost shrink-0 !py-2.5">
                 {t("home.newest.viewAll")}
               </Link>
             }
           />
-          <div className="glow-covers mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-6">
+          <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-6">
             {newest.map((b) => (
               <BookCard key={b.id} b={b} />
             ))}
@@ -404,10 +361,10 @@ function PremiumCourses({ courses }: { courses: Product[] }) {
   const { t } = useT();
   if (courses.length === 0) return null;
   return (
-    <section className="bg-navy-deep py-14 sm:py-20">
+    <section className="section-gray py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead eyebrow={t("home.courses.eyebrow")} title={t("home.courses.title")} />
-        <div className="glow-covers mt-10">
+        <div className="mt-10">
           <Slider
             slideClass="basis-[82%] sm:basis-[46%] lg:basis-[40%]"
             label={t("slider.courses")}
@@ -419,7 +376,7 @@ function PremiumCourses({ courses }: { courses: Product[] }) {
           </Slider>
         </div>
         <div className="mt-10 text-center">
-          <Link to="/courses" className="btn-gold !rounded-full">
+          <Link to="/courses" className="btn-gold">
             {t("home.courses.viewAll")}
           </Link>
         </div>

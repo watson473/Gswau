@@ -116,7 +116,7 @@ export function Slider({
               type="button"
               aria-label={t("slider.previous")}
               onClick={() => embla && goBack(embla)}
-              className="mr-2 grid h-10 w-10 place-items-center rounded-full text-gold ring-1 ring-gold/40 transition hover:bg-gold/10"
+              className="mr-2 grid h-10 w-10 place-items-center rounded-full text-gold bg-secondary transition hover:bg-border"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -142,7 +142,7 @@ export function Slider({
               type="button"
               aria-label={t("slider.next")}
               onClick={() => embla && goForward(embla)}
-              className="ml-2 grid h-10 w-10 place-items-center rounded-full text-gold ring-1 ring-gold/40 transition hover:bg-gold/10"
+              className="ml-2 grid h-10 w-10 place-items-center rounded-full text-gold bg-secondary transition hover:bg-border"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

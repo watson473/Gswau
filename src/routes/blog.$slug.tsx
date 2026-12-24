@@ -73,8 +73,8 @@ function Post() {
   if (!p) return null;
   const phrases = productLinkPhrases(products);
   return (
-    <article className="mx-auto max-w-3xl px-5 py-16">
-      <div className="eyebrow text-crimson">{formatPostDate(p.published_at)}</div>
+    <article className="mx-auto max-w-3xl px-5 py-16 sm:py-24">
+      <div className="eyebrow text-gold">{formatPostDate(p.published_at)}</div>
       <h1 className="mt-3 text-5xl font-semibold leading-tight">{p.title}</h1>
       <p className="mt-3 text-base text-muted-foreground">By {author.name}</p>
       {p.cover_image_url && (
@@ -92,9 +92,9 @@ function Post() {
       {slug === "raise-your-prices-without-losing-clients" && (
         <Link
           to="/calculator"
-          className="mt-10 block rounded-lg border border-gold/40 bg-card p-5 shadow-card transition hover:border-gold"
+          className="mt-10 block rounded-lg border border-gold/40 bg-card p-5 transition hover:border-gold"
         >
-          <div className="eyebrow text-crimson">{t("calc.eyebrow")}</div>
+          <div className="eyebrow text-gold">{t("calc.eyebrow")}</div>
           <h2 className="mt-2 text-2xl font-semibold">{t("home.cta.calculator")}</h2>
           <p className="mt-2 text-base text-muted-foreground">{t("blog.calc.line")}</p>
         </Link>

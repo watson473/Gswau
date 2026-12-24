@@ -51,11 +51,11 @@ function NewsletterStrip() {
   const [email, setEmail] = useState("");
   const { state, guardUrl, errorMessage, submit } = useKitNewsletter("footer");
   const field =
-    "w-full rounded-full border border-gold/30 bg-white/5 px-5 py-3 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:border-gold focus:outline-none";
+    "w-full rounded-full border border-input bg-background px-5 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none";
 
   return (
-    <section id="newsletter" className="bg-navy-deep px-4 py-10 text-primary-foreground sm:py-14">
-      <div className="glow-card navy-glow mx-auto grid max-w-6xl items-center gap-6 rounded-2xl px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
+    <section id="newsletter" className="section-gray px-5 py-16 sm:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
         <div>
           <div className="eyebrow text-gold">{t("footer.news.eyebrow")}</div>
           <h2 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">
@@ -74,7 +74,7 @@ function NewsletterStrip() {
             <iframe
               title="Security check"
               src={guardUrl}
-              className="mt-3 h-[520px] w-full max-w-md rounded-md border border-gold/30 bg-white"
+              className="mt-3 h-[520px] w-full max-w-md rounded-md border border-border bg-white"
             />
           </div>
         ) : (
@@ -110,7 +110,7 @@ function NewsletterStrip() {
               aria-label={t("subscribe.placeholder")}
               className={field}
             />
-            <button className="btn-gold shrink-0 !rounded-full" disabled={state === "sending"}>
+            <button className="btn-gold shrink-0" disabled={state === "sending"}>
               {state === "sending" ? t("subscribe.sending") : t("footer.news.button")}
             </button>
           </form>
@@ -126,25 +126,19 @@ function NewsletterStrip() {
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="eyebrow mb-5 flex items-center gap-3 text-gold">
-      <span className="h-px w-6 bg-gold" />
-      {children}
-    </h3>
-  );
+  return <h3 className="eyebrow mb-5 text-gold">{children}</h3>;
 }
 
 function Footer() {
   const { t } = useT();
-  const link = "text-primary-foreground/70 transition hover:text-gold";
+  const link = "text-white/70 transition hover:text-gold";
   return (
-    <footer className="navy-glow bg-navy-deep text-sm text-primary-foreground/70">
-      <div className="glow-rule" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1fr]">
+    <footer className="dark bg-footer text-sm text-white/70">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1fr]">
         <div>
           <Link to="/" className="flex items-center gap-3">
             <Logo size={48} />
-            <span className="font-display text-2xl text-primary-foreground">GSWAU</span>
+            <span className="font-display text-2xl text-white">GSWAU</span>
           </Link>
           <p className="mt-5 max-w-xs leading-relaxed">
             {t("footer.about", { author: author.name })}
@@ -157,7 +151,7 @@ function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-full text-gold ring-1 ring-gold/40 transition duration-300 hover:bg-gold hover:text-navy-deep hover:shadow-[0_0_20px_-4px_var(--gold)]"
+                  className="grid h-10 w-10 place-items-center rounded-full text-gold ring-1 ring-gold/40 transition duration-300 hover:bg-gold-fill hover:text-on-gold"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                     <path d={socialIconPaths[s.name]} fill="currentColor" />
@@ -215,8 +209,8 @@ function Footer() {
         </nav>
       </div>
 
-      <div className="border-t border-gold/15">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-primary-foreground/55">
+      <div className="border-t border-white/15">
+        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-white/60">
           {t("footer.copyright", { year: new Date().getFullYear() })}
         </p>
       </div>

@@ -8,17 +8,17 @@ export function BookCard({ b, eager = false }: { b: Product; eager?: boolean }) 
   const { t, locale } = useT();
   const badge =
     b.access_tier === "free"
-      ? { text: t("card.free"), cls: "bg-crimson text-primary-foreground" }
+      ? { text: t("card.free"), cls: "bg-background text-foreground" }
       : b.access_tier === "premium"
-        ? { text: t("card.premium"), cls: "bg-gold text-navy-deep" }
+        ? { text: t("card.premium"), cls: "bg-gold-fill text-on-gold" }
         : b.type === "bundle"
-          ? { text: t(`format.${b.type}`), cls: "bg-gold text-navy-deep" }
+          ? { text: t(`format.${b.type}`), cls: "bg-gold-fill text-on-gold" }
           : null;
   return (
     <Link to="/library/$slug" params={{ slug: b.slug }} className="group lift block">
       <div
         data-parallax="cover"
-        className="lift-shadow relative aspect-square overflow-hidden rounded-md bg-navy-deep shadow-card"
+        className="lift-shadow relative aspect-square overflow-hidden rounded-xl bg-secondary shadow-cover"
       >
         {b.cover_image_url && (
           <img
@@ -32,17 +32,19 @@ export function BookCard({ b, eager = false }: { b: Product; eager?: boolean }) 
           />
         )}
         {badge && (
-          <span className={`eyebrow absolute right-3 top-3 rounded-sm px-2 py-1 ${badge.cls}`}>
+          <span
+            className={`eyebrow absolute !text-xs right-3 top-3 rounded-full px-2.5 py-1 ${badge.cls}`}
+          >
             {badge.text}
           </span>
         )}
         {b.access_tier === "members" && b.type !== "bundle" && b.type !== "course" && (
-          <span className="eyebrow absolute bottom-3 left-3 rounded-sm bg-navy-deep/90 px-2 py-1 text-gold">
+          <span className="eyebrow absolute !text-xs bottom-3 left-3 rounded-full bg-background/95 px-2.5 py-1 text-foreground">
             {t("card.members")}
           </span>
         )}
       </div>
-      <div className="mt-3 font-display text-lg leading-tight">{b.title}</div>
+      <div className="mt-3 font-display text-lg font-semibold leading-tight">{b.title}</div>
       <div className="mt-1 flex justify-between text-sm">
         <span className="text-muted-foreground">{t(formatKey(b))}</span>
         <span className="font-semibold">

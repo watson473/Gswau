@@ -113,7 +113,7 @@ function ProductPage() {
   const membersOnly = b.access_tier === "members" && b.price_cents === 0;
   const courseOffer = b.type === "course" ? courseOfferNow(b.slug) : undefined;
   return (
-    <div className="mx-auto grid max-w-5xl gap-12 px-5 py-16 md:grid-cols-[360px_1fr]">
+    <div className="mx-auto grid max-w-5xl gap-12 px-5 py-16 sm:py-24 md:grid-cols-[360px_1fr]">
       {showReader && (
         <FlipBook
           productId={b.id}
@@ -132,7 +132,7 @@ function ProductPage() {
             width={360}
             height={540}
             fetchPriority="high"
-            className="mx-auto h-auto w-full max-w-[260px] rounded-md shadow-card md:max-w-none"
+            className="mx-auto h-auto w-full max-w-[260px] rounded-xl shadow-cover md:max-w-none"
           />
         )}
         {images.length > 1 && (
@@ -151,14 +151,14 @@ function ProductPage() {
         )}
       </div>
       <div>
-        <div className="eyebrow text-crimson">
+        <div className="eyebrow text-gold">
           {t("product.by", { format: t(formatKey(b)), author: author.name })}
         </div>
         <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{b.title}</h1>
         {b.subtitle && (
           <p className="mt-2 font-display text-xl italic text-muted-foreground">{b.subtitle}</p>
         )}
-        <div className="mt-8 rounded-md border border-border bg-card p-6">
+        <div className="mt-8 rounded-2xl bg-card p-6">
           <div className="font-display text-4xl font-semibold">
             {membersOnly
               ? t("product.withMembership")
@@ -349,7 +349,7 @@ function ProductPage() {
         {modules.length > 0 && (
           <div className="mt-10">
             <h2 className="text-2xl font-semibold">Curriculum</h2>
-            <div className="mt-4 divide-y divide-border rounded-md border border-border bg-card">
+            <div className="mt-4 divide-y divide-border rounded-2xl bg-card">
               {modules.map((m, i) => (
                 <div key={m.id} className="p-5">
                   <div className="eyebrow text-muted-foreground">Module {i + 1}</div>
@@ -440,10 +440,7 @@ function ReviewsSection({
       )}
       <div className="mt-6 space-y-4">
         {reviews.map((r) => (
-          <blockquote
-            key={r.id}
-            className="rounded-md border-l-4 border-gold bg-card p-5 shadow-card"
-          >
+          <blockquote key={r.id} className="rounded-md border-l-4 border-gold bg-card p-5">
             <Stars n={r.rating} />
             <p className="mt-2 leading-relaxed">“{r.quote}”</p>
             <footer className="mt-2 text-sm text-muted-foreground">
@@ -474,7 +471,7 @@ function ProductReviewForm({ productId }: { productId: string }) {
     return <p className="mt-6 text-sm">Thank you! Your review will appear once it's approved.</p>;
   return (
     <form
-      className="mt-6 space-y-3 rounded-md border border-border bg-card p-5"
+      className="mt-6 space-y-3 rounded-2xl bg-card p-5"
       onSubmit={async (e) => {
         e.preventDefault();
         setState("sending");

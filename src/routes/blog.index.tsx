@@ -32,7 +32,7 @@ function Blog() {
   const posts = mergePublishedPosts(data);
   const [lead, ...rest] = posts;
   return (
-    <div className="mx-auto max-w-4xl px-5 py-16">
+    <div className="mx-auto max-w-4xl px-5 py-16 sm:py-24">
       <Eyebrow>Journal</Eyebrow>
       <h1 className="mt-3 text-5xl font-semibold">Blog</h1>
       {posts.length === 0 ? (
@@ -83,7 +83,7 @@ function PostLink({
       )}
       <div>
         <div className="eyebrow text-muted-foreground">
-          {featured && <span className="text-crimson">Featured · </span>}
+          {featured && <span className="text-gold">Featured · </span>}
           {[post.kicker, formatPostDate(post.published_at), author.name]
             .filter(Boolean)
             .join(" · ")}

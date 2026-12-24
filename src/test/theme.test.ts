@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { resolveTheme } from "@/lib/theme";
+import { resolveTheme, themeBootScript } from "@/lib/theme";
 
 describe("theme choice", () => {
-  it("follows the system when nothing is saved", () => {
-    expect(resolveTheme(null, false)).toBe("light");
-    expect(resolveTheme(null, true)).toBe("dark");
-    expect(resolveTheme("other", true)).toBe("dark");
+  it("is light when nothing valid is saved", () => {
+    expect(resolveTheme(null)).toBe("light");
+    expect(resolveTheme("other")).toBe("light");
   });
 
-  it("keeps a saved choice over the system setting", () => {
-    expect(resolveTheme("dark", false)).toBe("dark");
-    expect(resolveTheme("light", true)).toBe("light");
+  it("keeps a saved choice", () => {
+    expect(resolveTheme("dark")).toBe("dark");
+    expect(resolveTheme("light")).toBe("light");
+  });
+
+  it("does not follow the device setting", () => {
+    expect(themeBootScript).not.toContain("prefers-color-scheme");
   });
 });

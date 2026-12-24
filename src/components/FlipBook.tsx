@@ -119,13 +119,13 @@ export function FlipBook({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 flex flex-col bg-navy-deep text-primary-foreground"
+      className="fixed inset-0 z-50 flex flex-col bg-surface text-foreground"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-gold/20 px-4 py-3 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="min-w-0">
           <div className="truncate font-display text-lg">{title}</div>
           {total > 0 && (
-            <div className="text-xs text-primary-foreground/60">
+            <div className="text-xs text-muted-foreground">
               Page {Math.min(page + 1, total)} of {total}
             </div>
           )}
@@ -146,7 +146,7 @@ export function FlipBook({
         {error ? (
           <p className="text-center text-sm">{error}</p>
         ) : !pages ? (
-          <p className="text-sm text-primary-foreground/70">Opening the book…</p>
+          <p className="text-sm text-muted-foreground">Opening the book…</p>
         ) : null}
         <div
           ref={stage}
@@ -159,21 +159,21 @@ export function FlipBook({
             <button
               onClick={() => flip.current?.flipPrev()}
               aria-label="Previous page"
-              className="absolute left-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-2xl hover:bg-gold hover:text-navy-deep sm:grid"
+              className="absolute left-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-background shadow-cover text-2xl hover:bg-gold-fill hover:text-on-gold sm:grid"
             >
               ‹
             </button>
             <button
               onClick={() => flip.current?.flipNext()}
               aria-label="Next page"
-              className="absolute right-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-2xl hover:bg-gold hover:text-navy-deep sm:grid"
+              className="absolute right-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-background shadow-cover text-2xl hover:bg-gold-fill hover:text-on-gold sm:grid"
             >
               ›
             </button>
           </>
         )}
       </div>
-      <p className="pb-3 text-center text-xs text-primary-foreground/50 sm:hidden">
+      <p className="pb-3 text-center text-xs text-muted-foreground sm:hidden">
         Swipe or tap the page edges to turn
       </p>
     </div>,

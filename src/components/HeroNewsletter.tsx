@@ -10,7 +10,7 @@ export function HeroNewsletter() {
   const [email, setEmail] = useState("");
   const { state, guardUrl, errorMessage, submit } = useKitNewsletter("hero");
   const field =
-    "min-w-0 flex-1 rounded-full border border-gold/30 bg-white/5 px-4 py-2.5 text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:border-gold focus:outline-none";
+    "min-w-0 flex-1 rounded-full border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none";
 
   if (state === "done") {
     return (
@@ -38,7 +38,7 @@ export function HeroNewsletter() {
     >
       <label
         htmlFor="hero-newsletter-email"
-        className="block text-sm font-medium leading-snug text-primary-foreground/90"
+        className="block text-sm font-medium leading-snug text-foreground"
       >
         <GoldText text={t("footer.news.title")} />
       </label>
@@ -58,7 +58,7 @@ export function HeroNewsletter() {
         />
         <button
           type="submit"
-          className="btn-gold shrink-0 !rounded-full !px-4 !py-2.5 text-sm"
+          className="btn-gold shrink-0 !px-4 !py-2.5 text-sm"
           disabled={state === "sending"}
         >
           {state === "sending" ? t("subscribe.sending") : t("footer.news.button")}
@@ -72,7 +72,7 @@ export function HeroNewsletter() {
           <iframe
             title="Security check"
             src={guardUrl}
-            className="mt-3 h-[520px] w-full max-w-md rounded-md border border-gold/30 bg-white"
+            className="mt-3 h-[520px] w-full max-w-md rounded-md border border-border bg-white"
           />
         </div>
       )}
