@@ -17,7 +17,7 @@ export const formatLabel: Record<string, string> = {
 export const money = (cents: number) => (cents === 0 ? "Free" : `$${(cents / 100).toFixed(2)}`);
 
 // Prices written on the site. Gumroad checkout links are separate and are not built from these numbers.
-export const membershipPrices = { monthly: 19.99, annual: 199.99 } as const;
+export const membershipPrices = { monthly: 19.99, annual: 199 } as const;
 
 // Courses that come with membership but can also be bought on their own on Gumroad, keyed by
 // course slug. The purchase unlocks only that course: the Gumroad notification is matched to the
