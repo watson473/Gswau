@@ -93,7 +93,7 @@ function Join() {
         )}
 
         <a href={yearlyCheckoutUrl} className="btn-ghost mt-4 w-full py-5 text-lg">
-          Join for the year, {yearlyPrice}
+          Join for the year {yearlyPrice}
         </a>
         <p className="mt-3 text-sm text-primary-foreground/80">That's {yearlyPerMonth} a month.</p>
       </div>
