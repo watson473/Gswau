@@ -3,7 +3,9 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { productQuery, settingsQuery } from "@/lib/catalog.functions";
 import { originFromMatches, shareMeta } from "@/lib/share";
 import { parseJoinTags, taggedCheckoutUrl } from "@/lib/join-offer";
+import { annualCheckoutUrl } from "@/components/Pricing";
 import { Logo } from "@/components/SiteChrome";
+import { formatMoney, formatPlanAmount, membershipPrices } from "@/lib/catalog";
 
 // December offer page for social posts. It has its own bare layout (no header, footer or menus,
 // see __root.tsx) so the only thing to do here is press the button. Not listed in the sitemap.
@@ -12,6 +14,9 @@ const courseSlug = "the-price-shift-course";
 const headline = "Raise your prices in January, without losing your regulars.";
 const offer =
   "Join GSWAU for $19.99 a month. The Price Shift course ($97 on its own) is included, along with 23 audiobooks and every course.";
+
+const yearlyPrice = formatPlanAmount(membershipPrices.annual);
+const yearlyPerMonth = formatMoney(membershipPrices.annual / 12);
 
 export const Route = createFileRoute("/join")({
   validateSearch: parseJoinTags,
@@ -38,6 +43,7 @@ function Join() {
   const { data: settings } = useSuspenseQuery(settingsQuery);
   const { data: course } = useSuspenseQuery(productQuery(courseSlug));
   const checkoutUrl = taggedCheckoutUrl(settings.monthlyUrl, tags);
+  const yearlyCheckoutUrl = taggedCheckoutUrl(annualCheckoutUrl, tags);
 
   // The page is navy and gold in both light and dark mode. `.navy-glow` sets background-image and,
   // being unlayered CSS, wins over the `bg-navy-gradient` utility, so the navy comes from a fixed
@@ -85,6 +91,11 @@ function Join() {
             Join for $19.99
           </button>
         )}
+
+        <a href={yearlyCheckoutUrl} className="btn-ghost mt-4 w-full py-5 text-lg">
+          Join for the year {yearlyPrice}
+        </a>
+        <p className="mt-3 text-sm text-primary-foreground/80">That's {yearlyPerMonth} a month.</p>
       </div>
     </div>
   );
