@@ -41,7 +41,7 @@ export function Logo({ size = 40 }: { size?: number }) {
   );
 }
 
-// Header mark: the GSWAU letters cut out of logo.png, without the ring. Darkened on white so the
+// Header mark: the GSWAU letters cut out of logo.png, without the ring. Richer on white so the
 // gold stays readable, and shown as is on the dark theme.
 function Wordmark() {
   const { t } = useT();
@@ -51,7 +51,7 @@ function Wordmark() {
       alt={t("brand.logoAlt")}
       width={528}
       height={148}
-      className="h-8 w-auto brightness-[0.68] saturate-[1.8] dark:brightness-100 dark:saturate-100 sm:h-9"
+      className="h-6 w-auto brightness-[0.88] saturate-[2.2] dark:brightness-100 dark:saturate-100 sm:h-7"
     />
   );
 }
