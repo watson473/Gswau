@@ -444,7 +444,7 @@ function Products() {
         </button>
       </div>
       {msg && <p className="mt-3 text-sm">{msg}</p>}
-      <div className="mt-6 divide-y divide-border rounded-md border border-border bg-card">
+      <div className="mt-6 divide-y divide-border rounded-2xl bg-card">
         {data.map((p) => (
           <div key={p.id} className="flex items-center gap-4 p-3">
             {p.cover_image_url && (
@@ -638,7 +638,7 @@ function Courses() {
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             {data.modules.map((m) => (
-              <div key={m.id} className="mb-5 rounded-md border border-border bg-card p-4">
+              <div key={m.id} className="mb-5 rounded-2xl bg-card p-4">
                 <div className="flex justify-between">
                   <div className="font-semibold">{m.title}</div>
                   <button
@@ -799,7 +799,7 @@ function Reviews() {
       </p>
     );
   return (
-    <ul className="divide-y divide-border rounded-md border border-border bg-card">
+    <ul className="divide-y divide-border rounded-2xl bg-card">
       {data.map((t) => (
         <li key={t.id} className="flex gap-4 p-4">
           <div className="flex-1">
@@ -1076,7 +1076,7 @@ function KitCheck() {
   const send = () => run(async () => [`Kit: ${(await sendToKit({ data: { email } })).result}`]);
 
   return (
-    <div className="rounded-md border border-border bg-card p-5 text-sm">
+    <div className="rounded-2xl bg-card p-5 text-sm">
       <h2 className="text-2xl font-semibold">Kit</h2>
       <p className="mt-2 text-muted-foreground">
         Sign-ups are sent to Kit as they come in. Check the connection, or look up an email.
@@ -1167,7 +1167,7 @@ function ResetTwoStep() {
     setBusy(false);
   }
   return (
-    <form onSubmit={reset} className="mt-10 rounded-md border border-border bg-card p-5 text-sm">
+    <form onSubmit={reset} className="mt-10 rounded-2xl bg-card p-5 text-sm">
       <h3 className="text-xl font-semibold">Lost phone: reset two-step sign-in</h3>
       <p className="mt-1 text-muted-foreground">
         Removes all of their authenticator devices so they can sign in with just their password and
@@ -1340,7 +1340,7 @@ function GumroadAdmin() {
   const ready = status?.accessToken && status.webhookSecret && status.serviceRole;
   return (
     <div className="space-y-8">
-      <div className="rounded-md border border-border bg-card p-5 text-sm">
+      <div className="rounded-2xl bg-card p-5 text-sm">
         <h2 className="text-2xl font-semibold">Server setup</h2>
         <ul className="mt-3 space-y-1">
           <li>{status?.accessToken ? "✓" : "✗"} GUMROAD_ACCESS_TOKEN</li>

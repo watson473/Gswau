@@ -102,13 +102,13 @@ export function ChairCalculator() {
 
   return (
     <div>
-      <section className="bg-navy-gradient text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+      <section>
+        <div className="mx-auto max-w-6xl px-5 pb-4 pt-16 sm:pt-24">
           <div className="eyebrow text-gold">{t("calc.eyebrow")}</div>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.08] sm:text-6xl">
             {t("calc.title")}
           </h1>
-          <p className="mt-4 max-w-xl text-base text-primary-foreground/80 sm:text-lg">
+          <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
             {t("calc.subtitle")}
           </p>
         </div>
@@ -117,7 +117,7 @@ export function ChairCalculator() {
       <section className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
           <div className="order-2 lg:order-1">
-            <div className="rounded-lg border border-border bg-card p-5 shadow-card sm:p-6">
+            <div className="rounded-2xl bg-card p-6 sm:p-8">
               <div className="grid gap-6">
                 <MoneyField
                   label={t("calc.price")}
@@ -279,7 +279,7 @@ export function ChairCalculator() {
           </div>
         </div>
 
-        <div className="mt-8 rounded-lg border border-border bg-card p-5 sm:p-6">
+        <div className="mt-8 rounded-2xl bg-card p-6 sm:p-8">
           <h2 className="text-2xl font-semibold">{t("calc.assumptionsTitle")}</h2>
           <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
             {assumptionKeys.map((key) => (
@@ -341,26 +341,26 @@ function ResultCard({
   const weekEquation = t("calc.weekMath", factors);
 
   return (
-    <div className="rounded-lg border border-gold bg-navy-deep p-5 text-primary-foreground shadow-card sm:p-6">
+    <div className="rounded-2xl bg-card p-6 ring-2 ring-gold sm:p-8">
       {weeklyVisible ? (
         <div aria-live="polite">
           <p className="eyebrow text-gold">{t("calc.weeklyEyebrow")}</p>
-          <p className="mt-2 font-display text-5xl leading-none text-gold sm:text-6xl">
+          <p className="mt-2 font-display text-5xl font-semibold leading-none text-gold-display sm:text-6xl">
             {formatUsd(result.weekly)}
           </p>
           {!adjusted && <p className="mt-3 text-sm font-semibold tabular-nums">{weekEquation}</p>}
-          <p className="mt-2 text-sm text-primary-foreground/75">
+          <p className="mt-2 text-sm text-muted-foreground">
             {adjusted ? t("calc.weeklyAdjusted") : t("calc.weeklyCaption")}
           </p>
         </div>
       ) : (
-        !unlocked && <p className="text-sm text-primary-foreground/80">{t("calc.weeklyLocked")}</p>
+        !unlocked && <p className="text-sm text-muted-foreground">{t("calc.weeklyLocked")}</p>
       )}
 
-      <div className={weeklyVisible || !unlocked ? "mt-5 border-t border-gold/30 pt-5" : ""}>
+      <div className={weeklyVisible || !unlocked ? "mt-5 border-t border-border pt-5" : ""}>
         <p className="eyebrow text-gold">{t("calc.mathLabel")}</p>
         <p className="mt-2 text-lg font-semibold tabular-nums">{equation}</p>
-        <p className="mt-1 text-sm text-primary-foreground/70">
+        <p className="mt-1 text-sm text-muted-foreground">
           {adjusted ? t("calc.mathCaptionAdjusted") : t("calc.mathCaption")}
         </p>
       </div>
@@ -375,10 +375,10 @@ function ResultCard({
             </p>
           )}
           <p className={`eyebrow text-gold ${justJoined ? "mt-5" : ""}`}>{t("calc.yearEyebrow")}</p>
-          <p className="mt-2 font-display text-5xl leading-none text-gold sm:text-6xl">
+          <p className="mt-2 font-display text-5xl font-semibold leading-none text-gold-display sm:text-6xl">
             <MoneyFigure amount={result.yearly} animate={celebrate} />
           </p>
-          <p className="mt-3 text-sm text-primary-foreground/80">
+          <p className="mt-3 text-sm text-muted-foreground">
             {t("calc.perMonth", { amount: formatUsd(result.monthly) })}
             {" · "}
             {t("calc.perWeek", { amount: formatUsd(result.weekly) })}
@@ -403,13 +403,13 @@ function ResultCard({
             <Row label={t("calc.line.yearly")} value={formatUsd(result.yearly)} strong />
           </dl>
 
-          <div className="mt-6 rounded-md border border-gold/40 bg-white/5 p-4">
+          <div className="mt-6 rounded-md bg-background p-4">
             <p className="eyebrow text-gold">{t("calc.leverEyebrow")}</p>
             <h2 className="mt-2 text-2xl font-semibold">{t("calc.leverTitle")}</h2>
-            <p className="mt-1 font-display text-3xl text-gold">
+            <p className="mt-1 font-display text-3xl font-semibold text-gold-display">
               {t("calc.leverAmount", { amount: formatUsd(result.priceLever) })}
             </p>
-            <p className="mt-2 text-sm text-primary-foreground/75">
+            <p className="mt-2 text-sm text-muted-foreground">
               {result.payModel === "commission"
                 ? t("calc.leverCommission", { percent: result.commissionPct })
                 : t("calc.leverBody")}
@@ -419,14 +419,14 @@ function ResultCard({
           <Link to={calculatorConfig.resultCta.to} className="btn-gold mt-6 w-full">
             {t(calculatorConfig.resultCta.labelKey)}
           </Link>
-          <p className="mt-2 text-xs text-primary-foreground/60">{t("calc.cta.note")}</p>
-          <p className="mt-4 text-xs text-primary-foreground/60">{t("calc.unlockedLive")}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("calc.cta.note")}</p>
+          <p className="mt-4 text-xs text-muted-foreground">{t("calc.unlockedLive")}</p>
         </div>
       ) : (
         <div className="mt-6">
-          <p className="text-sm text-primary-foreground/80">{t("calc.yearlyHidden")}</p>
+          <p className="text-sm text-muted-foreground">{t("calc.yearlyHidden")}</p>
           <div className="mt-4" aria-hidden="true">
-            <p className="eyebrow text-gold/70">{t("calc.yearEyebrow")}</p>
+            <p className="eyebrow text-gold">{t("calc.yearEyebrow")}</p>
             <p className="mt-2 select-none font-display text-5xl text-gold blur-md">$••,•••</p>
           </div>
           {gateOpen ? (
@@ -451,7 +451,7 @@ function ResultCard({
                   maxLength={100}
                   value={name}
                   onChange={(e) => onName(e.target.value)}
-                  className="mt-1.5 min-h-11 w-full rounded-md border border-gold/30 bg-white/5 px-3 text-base focus:border-gold focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full rounded-md border border-input bg-background px-3 text-base focus:border-gold focus:outline-none"
                 />
               </label>
               <label htmlFor={emailId} className="text-sm font-semibold">
@@ -464,10 +464,10 @@ function ResultCard({
                   maxLength={255}
                   value={email}
                   onChange={(e) => onEmail(e.target.value)}
-                  className="mt-1.5 min-h-11 w-full rounded-md border border-gold/30 bg-white/5 px-3 text-base focus:border-gold focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full rounded-md border border-input bg-background px-3 text-base focus:border-gold focus:outline-none"
                 />
               </label>
-              <p className="text-xs leading-relaxed text-primary-foreground/70">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {t("calc.gate.micro")}{" "}
                 <Link to="/privacy" className="underline">
                   {t("footer.co.privacy")}
@@ -499,9 +499,9 @@ function ResultCard({
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div
-      className={`flex items-baseline justify-between gap-4 ${strong ? "border-t border-gold/30 pt-2 font-semibold" : ""}`}
+      className={`flex items-baseline justify-between gap-4 ${strong ? "border-t border-border pt-2 font-semibold" : ""}`}
     >
-      <dt className="min-w-0 text-primary-foreground/75">{label}</dt>
+      <dt className="min-w-0 text-muted-foreground">{label}</dt>
       <dd className="shrink-0 text-right tabular-nums">{value}</dd>
     </div>
   );
@@ -585,7 +585,7 @@ function MoneyField({
             const n = Number(text);
             onCommit(Number.isFinite(n) ? n : value);
           }}
-          className="min-h-11 w-full rounded-md border border-border bg-card pl-7 pr-3 text-base focus:border-gold focus:outline-none"
+          className="min-h-11 w-full rounded-md border border-input bg-background pl-7 pr-3 text-base focus:border-gold focus:outline-none"
         />
       </div>
       {hint && <p className="mt-1.5 text-xs text-muted-foreground">{hint}</p>}
@@ -643,7 +643,7 @@ function PercentField({
             const n = Number(text);
             onCommit(Number.isFinite(n) ? n : value);
           }}
-          className="min-h-11 w-full rounded-md border border-border bg-card px-3 pr-8 text-base focus:border-gold focus:outline-none"
+          className="min-h-11 w-full rounded-md border border-input bg-background px-3 pr-8 text-base focus:border-gold focus:outline-none"
         />
         <span
           className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
@@ -682,7 +682,7 @@ function Stepper({
           aria-label={t("calc.decrease", { label })}
           disabled={value <= min}
           onClick={() => onChange(value - 1)}
-          className="grid h-11 w-11 place-items-center rounded-md border border-border disabled:opacity-40"
+          className="grid h-11 w-11 place-items-center rounded-full border border-input bg-background disabled:opacity-40"
         >
           <Minus className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -702,7 +702,7 @@ function Stepper({
           aria-label={t("calc.increase", { label })}
           disabled={value >= max}
           onClick={() => onChange(value + 1)}
-          className="grid h-11 w-11 place-items-center rounded-md border border-border disabled:opacity-40"
+          className="grid h-11 w-11 place-items-center rounded-full border border-input bg-background disabled:opacity-40"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -725,7 +725,7 @@ function PayOption({
   hint: string;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-border px-3 py-2 has-[:checked]:border-gold">
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-input bg-background px-3 py-2 has-[:checked]:border-gold">
       <input
         type="radio"
         name={name}

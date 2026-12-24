@@ -134,12 +134,12 @@ function Learn() {
                   crossOrigin="anonymous"
                   onEnded={() => !done.has(lesson.id) && setDone(lesson.id, true)}
                   onError={() => refetchFiles()}
-                  className="aspect-video w-full rounded-md bg-navy-deep"
+                  className="aspect-video w-full rounded-md bg-secondary"
                 >
                   <track kind="captions" src={files.captions} srcLang="en" label="English" />
                 </video>
               ) : (
-                <div className="aspect-video w-full rounded-md bg-navy-deep" />
+                <div className="aspect-video w-full rounded-md bg-secondary" />
               )}
               {lesson.body && (
                 <div className="mt-6 rounded-md border border-gold/50 bg-card p-5">
@@ -176,7 +176,7 @@ function Learn() {
               )}
             </div>
             {moduleFiles && (
-              <div className="mt-8 rounded-md border border-border bg-card p-5">
+              <div className="mt-8 rounded-2xl bg-card p-5">
                 <div className="eyebrow text-muted-foreground">This module</div>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <a
@@ -197,7 +197,7 @@ function Learn() {
           </div>
         )}
       </div>
-      <aside className="rounded-md border border-border bg-card p-5 md:self-start">
+      <aside className="rounded-2xl bg-card p-5 md:self-start">
         {access && (
           <>
             <div className="eyebrow text-muted-foreground">

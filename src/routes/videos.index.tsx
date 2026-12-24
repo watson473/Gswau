@@ -28,14 +28,14 @@ export const Route = createFileRoute("/videos/")({
 function Videos() {
   const { data } = useSuspenseQuery(videosQuery);
   return (
-    <div className="dark min-h-[60vh] bg-navy-deep text-white">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+    <div className="min-h-[60vh]">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24 sm:py-24">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="font-sans text-4xl font-bold tracking-tight sm:text-5xl">
               Latest <span className="text-gold">Videos</span>
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-white/55">
+            <p className="mt-2 max-w-xl text-lg text-muted-foreground">
               Long lessons for barbers and hairstylists, from the chair to the numbers.
             </p>
           </div>
@@ -43,7 +43,7 @@ function Videos() {
             href={youtubeChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-gold/50 px-5 py-2.5 font-sans text-sm font-semibold text-white shadow-[0_0_24px_-6px_var(--gold)] transition hover:border-gold"
+            className="btn-ghost shrink-0"
           >
             View all videos
           </a>
@@ -57,7 +57,7 @@ function Videos() {
 function VideoList({ videos }: { videos: YoutubeVideo[] }) {
   if (videos.length === 0) {
     return (
-      <p className="mt-12 text-sm text-white/55">
+      <p className="mt-12 text-sm text-muted-foreground">
         Long lessons will appear here as they are published.
       </p>
     );
@@ -101,7 +101,7 @@ function BigCard({ video, featured = false }: { video: YoutubeVideo; featured?: 
   return (
     <VideoCard video={video}>
       <h2
-        className={`mt-4 font-sans font-bold leading-snug text-white ${
+        className={`mt-4 font-sans font-bold leading-snug ${
           featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
         }`}
       >
@@ -114,7 +114,7 @@ function BigCard({ video, featured = false }: { video: YoutubeVideo; featured?: 
 function SmallCard({ video }: { video: YoutubeVideo }) {
   return (
     <VideoCard video={video} compact>
-      <h2 className="min-w-0 font-sans text-base font-bold leading-snug text-white sm:text-lg">
+      <h2 className="min-w-0 font-sans text-base font-bold leading-snug sm:text-lg">
         <Title video={video} />
       </h2>
     </VideoCard>
@@ -163,10 +163,10 @@ function VideoCard({
             height={compact ? 180 : 720}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="h-full w-full rounded-xl object-cover"
           />
           <span className="absolute inset-0 grid place-items-center">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-gradient text-navy-deep shadow-lg transition group-hover:brightness-110">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-fill text-on-gold shadow-lg transition group-hover:brightness-110">
               <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6" aria-hidden="true">
                 <path d="M8 5v14l11-7z" fill="currentColor" />
               </svg>
@@ -178,14 +178,14 @@ function VideoCard({
   );
   const actions = (
     <div className="mt-4 flex flex-wrap gap-3">
-      <button type="button" onClick={play} className="btn-gold !rounded-full !px-4 !py-2 text-sm">
+      <button type="button" onClick={play} className="btn-gold !px-4 !py-2 text-sm">
         Watch here
       </button>
       <a
         href={youtubeWatchUrl(video.id)}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-ghost !rounded-full !px-4 !py-2 text-sm"
+        className="btn-ghost !px-4 !py-2 text-sm"
       >
         Watch on YouTube
       </a>

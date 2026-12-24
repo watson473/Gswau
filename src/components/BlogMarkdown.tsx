@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { blogHref, parseBlogBlocks, type Inline } from "@/lib/blog-markdown";
 
-const linkClass = "underline decoration-gold/60 underline-offset-2 hover:text-gold";
+const linkClass = "underline underline-offset-2";
 
 function InlineText({ inlines }: { inlines: Inline[] }) {
   return inlines.map((inline, index) => {

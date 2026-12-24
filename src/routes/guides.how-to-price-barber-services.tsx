@@ -59,18 +59,15 @@ function PricingGuide() {
   const n = exampleNumbers();
   const money = (amount: number) => formatMoney(amount).replace(/\.00$/, "");
   return (
-    <article className="mx-auto max-w-3xl px-5 py-16">
+    <article className="mx-auto max-w-3xl px-5 py-16 sm:py-24">
       <Eyebrow>Guide</Eyebrow>
       <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">
         {pricingGuide.title}
       </h1>
       <p className="mt-3 text-base text-muted-foreground">By {author.name}</p>
 
-      <section
-        aria-labelledby="short-answer"
-        className="mt-8 rounded-lg border-l-4 border-gold bg-card p-6 shadow-card"
-      >
-        <h2 id="short-answer" className="eyebrow text-crimson">
+      <section aria-labelledby="short-answer" className="mt-8 rounded-2xl bg-card p-6 sm:p-8">
+        <h2 id="short-answer" className="eyebrow text-gold">
           The short answer
         </h2>
         <p className="mt-3 text-lg leading-relaxed">{pricingGuide.shortAnswer}</p>
@@ -112,9 +109,9 @@ function PricingGuide() {
 
       <section
         aria-labelledby="worked-example"
-        className="mt-10 rounded-lg border border-gold/40 bg-card p-6 shadow-card"
+        className="mt-10 rounded-lg border border-gold/40 bg-card p-6"
       >
-        <div className="eyebrow text-crimson">Example only</div>
+        <div className="eyebrow text-gold">Example only</div>
         <h2 id="worked-example" className="mt-2 text-2xl font-semibold">
           A worked example with round numbers
         </h2>
@@ -204,7 +201,7 @@ function PricingGuide() {
       </Prose>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2">
-        <div className="rounded-lg border border-gold/40 bg-card p-6 shadow-card">
+        <div className="rounded-lg border border-gold/40 bg-card p-6">
           <Calculator className="h-6 w-6 text-gold" aria-hidden="true" />
           <h2 className="mt-3 text-2xl font-semibold">Free pricing calculator</h2>
           <p className="mt-2 text-base text-muted-foreground">
@@ -216,7 +213,7 @@ function PricingGuide() {
             </Link>
           </div>
         </div>
-        <div className="rounded-lg border border-gold/40 bg-card p-6 shadow-card">
+        <div className="rounded-lg border border-gold/40 bg-card p-6">
           <GraduationCap className="h-6 w-6 text-gold" aria-hidden="true" />
           <h2 className="mt-3 text-2xl font-semibold">The Price Shift course</h2>
           <p className="mt-2 text-base text-muted-foreground">

@@ -1,11 +1,11 @@
-// Saved choice overrides the system. No saved choice follows the device.
+// The site is white for everyone. The dark version shows only after a visitor picks it with the
+// moon button, and that choice is remembered. The device's own dark setting is not followed.
 export const THEME_KEY = "gswau_theme";
 
 export type ThemeChoice = "light" | "dark";
 
-export function resolveTheme(saved: string | null, systemDark: boolean): ThemeChoice {
-  if (saved === "light" || saved === "dark") return saved;
-  return systemDark ? "dark" : "light";
+export function resolveTheme(saved: string | null): ThemeChoice {
+  return saved === "dark" ? "dark" : "light";
 }
 
 export function savedTheme(): ThemeChoice | null {
@@ -18,10 +18,9 @@ export function savedTheme(): ThemeChoice | null {
 }
 
 export function applyTheme(choice: ThemeChoice | null) {
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const dark = resolveTheme(choice, systemDark) === "dark";
+  const dark = resolveTheme(choice) === "dark";
   document.documentElement.classList.toggle("dark", dark);
 }
 
 // Runs in the document head, before first paint, so the page does not flash the wrong theme.
-export const themeBootScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+export const themeBootScript = `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("${THEME_KEY}")==="dark");}catch(e){}})();`;

@@ -43,7 +43,7 @@ const offers = [
 
 function ProgramsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
+    <div className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
       <Eyebrow>GSWAU</Eyebrow>
       <h1 className="mt-3 text-4xl font-semibold sm:text-6xl">Programs</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -54,7 +54,7 @@ function ProgramsPage() {
           <Link
             key={offer.to}
             to={offer.to}
-            className="block rounded-lg bg-card p-6 shadow-card transition hover:ring-1 hover:ring-gold"
+            className="block rounded-2xl bg-card p-6 transition hover:ring-1 hover:ring-gold"
           >
             <Eyebrow>{offer.eyebrow}</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold">{offer.title}</h2>

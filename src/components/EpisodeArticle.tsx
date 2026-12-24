@@ -1,7 +1,7 @@
 import type { EpisodeArticle } from "@/lib/podcast-articles";
 import { kitNewsletterUrl, podcastPageUrl } from "@/lib/podcast-articles";
 
-// Alux-style episode page, in the site's ivory, navy and gold. The header monogram
+// Alux-style episode page, in the site's white, gray and gold. The header monogram
 // stays in the site header; this is only the article.
 export function EpisodeArticleView({ article }: { article: EpisodeArticle }) {
   return (
@@ -12,10 +12,7 @@ export function EpisodeArticleView({ article }: { article: EpisodeArticle }) {
       <ListenLine />
       <NewsletterBox />
 
-      <nav
-        aria-label="In this episode"
-        className="rounded-md border border-border bg-card p-6 shadow-card"
-      >
+      <nav aria-label="In this episode" className="rounded-2xl bg-card p-6">
         <h2 className="text-2xl font-semibold">At a glance</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
           {article.glance.map((item) => (
@@ -68,10 +65,7 @@ function ListenLine() {
   return (
     <p className="my-6 font-semibold">
       Wanna listen? Head to{" "}
-      <a
-        href={podcastPageUrl}
-        className="underline decoration-gold/60 underline-offset-2 hover:text-gold"
-      >
+      <a href={podcastPageUrl} className="underline underline-offset-2">
         gswau.com/podcast
       </a>{" "}
       for the full episode, or listen on{" "}
@@ -79,7 +73,7 @@ function ListenLine() {
         href="https://open.spotify.com/episode/4mNNq4uXFtCN1LhQ6DTZvs?si=dbbc7b576652437e"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline decoration-gold/60 underline-offset-2 hover:text-gold"
+        className="underline underline-offset-2"
       >
         Spotify
       </a>
@@ -93,16 +87,16 @@ function NewsletterBox() {
     <div
       role="region"
       aria-label="GSWAU newsletter"
-      className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gold bg-navy-gradient px-5 py-3.5 shadow-[0_0_34px_-8px_var(--gold)]"
+      className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-card px-6 py-5"
     >
-      <p className="min-w-[16rem] flex-1 text-[17px] leading-snug text-white">
+      <p className="min-w-[16rem] flex-1 text-[17px] leading-snug">
         <strong className="text-gold">Education first, in your inbox.</strong> No pitch for a call.
       </p>
       <a
         href={kitNewsletterUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-gold shrink-0 !rounded-full !px-6 !py-2.5 no-underline"
+        className="btn-gold shrink-0 !px-6 !py-2.5 no-underline"
       >
         Get the GSWAU newsletter
       </a>

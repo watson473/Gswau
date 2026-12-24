@@ -20,7 +20,7 @@ function Reset() {
   const [msg, setMsg] = useState<string | null>(null);
   const navigate = useNavigate();
   return (
-    <div className="mx-auto max-w-md px-5 py-16">
+    <div className="mx-auto max-w-md px-5 py-16 sm:py-24">
       <h1 className="text-4xl font-semibold">Set a new password</h1>
       <form
         className="mt-8 space-y-3"

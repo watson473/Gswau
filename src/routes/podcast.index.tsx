@@ -35,7 +35,7 @@ function Podcast() {
   const { locale } = useT();
   const featured = raiseYourPricesArticle;
   return (
-    <div className="mx-auto max-w-4xl px-5 py-16">
+    <div className="mx-auto max-w-4xl px-5 py-16 sm:py-24">
       <Eyebrow>Listen free</Eyebrow>
       <h1 className="mt-3 text-5xl font-semibold">{podcastName}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -48,7 +48,7 @@ function Podcast() {
       <Link
         to="/podcast/$slug"
         params={{ slug: featured.slug }}
-        className="mt-10 block rounded-md border border-border bg-card p-6 shadow-card transition hover:border-gold"
+        className="mt-10 block rounded-2xl bg-card p-6 transition hover:border-gold"
       >
         <div className="eyebrow text-gold">{featured.kicker}</div>
         <h2 className="mt-2 text-2xl font-semibold">{featured.title}</h2>

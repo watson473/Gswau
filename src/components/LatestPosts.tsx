@@ -10,12 +10,9 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
   const { t } = useT();
   if (posts.length === 0) return null;
   return (
-    <section className="bg-navy-deep py-14 text-primary-foreground sm:py-20">
+    <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-gold" />
-          <span className="eyebrow text-gold">{t("home.posts.eyebrow")}</span>
-        </div>
+        <div className="eyebrow text-gold">{t("home.posts.eyebrow")}</div>
         <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
           <GoldText text={t("home.posts.title")} />
         </h2>
@@ -29,7 +26,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
         </div>
 
         <div className="mt-12 text-center">
-          <Link to="/blog" className="btn-gold !rounded-full">
+          <Link to="/blog" className="btn-gold">
             {t("home.posts.viewAll")}
           </Link>
         </div>
@@ -43,9 +40,9 @@ function PostCard({ post }: { post: Post }) {
     <Link
       to="/blog/$slug"
       params={{ slug: post.slug }}
-      className="glow-card group block h-full overflow-hidden rounded-xl"
+      className="tile group block h-full overflow-hidden rounded-2xl"
     >
-      <div className="aspect-[4/3] overflow-hidden bg-white/5">
+      <div className="aspect-[4/3] overflow-hidden bg-secondary">
         {post.cover_image_url && (
           <img
             src={imageSrc(post.cover_image_url, 800)}
@@ -57,8 +54,7 @@ function PostCard({ post }: { post: Post }) {
         )}
       </div>
       <div className="p-5">
-        <span className="block h-0.5 w-8 bg-gold transition-all group-hover:w-14" />
-        <h3 className="mt-3 text-2xl font-semibold leading-snug transition group-hover:text-gold">
+        <h3 className="text-xl font-semibold leading-snug transition group-hover:text-gold">
           {post.title}
         </h3>
       </div>

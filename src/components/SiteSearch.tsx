@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
@@ -17,7 +18,7 @@ export function SiteSearch() {
         type="button"
         aria-label={t("search.open")}
         onClick={() => setOpen(true)}
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-primary-foreground/85 transition hover:bg-gold/10 hover:text-gold"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-foreground transition hover:bg-secondary hover:text-gold"
       >
         <Search className="h-[18px] w-[18px]" aria-hidden="true" />
       </button>
@@ -64,20 +65,21 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   const loading = products.isPending || posts.isPending || episodes.isPending;
 
   const row =
-    "block rounded-md px-3 py-2.5 text-sm text-primary-foreground/90 transition hover:bg-gold/10 hover:text-gold";
+    "block rounded-md px-3 py-2.5 text-sm text-foreground transition hover:bg-secondary hover:text-gold";
 
-  return (
+  // Rendered at the end of <body>: inside the header, its blur would trap this in the header strip.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={t("search.label")}
-      className="fixed inset-0 z-50 bg-navy-deep/80 px-4 pt-20 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 bg-foreground/25 px-4 pt-20 backdrop-blur-sm sm:pt-24"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="glow-card mx-auto flex max-h-[calc(100dvh-7rem)] max-w-2xl flex-col overflow-hidden rounded-xl text-primary-foreground">
-        <div className="flex items-center gap-3 border-b border-gold/20 px-4">
+      <div className="mx-auto flex max-h-[calc(100dvh-7rem)] max-w-2xl flex-col overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-cover">
+        <div className="flex items-center gap-3 border-b border-border px-4">
           <Search className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
           <input
             ref={input}
@@ -86,21 +88,21 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("search.placeholder")}
             aria-label={t("search.label")}
-            className="min-w-0 flex-1 bg-transparent py-4 text-base text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 bg-transparent py-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"
             aria-label={t("search.close")}
             onClick={onClose}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-primary-foreground/70 transition hover:text-gold"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:text-gold"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
         <div aria-live="polite" className="overflow-y-auto p-2">
-          {!q && <p className="px-3 py-4 text-sm text-primary-foreground/60">{t("search.hint")}</p>}
+          {!q && <p className="px-3 py-4 text-sm text-muted-foreground">{t("search.hint")}</p>}
           {q && nothing && (
-            <p className="px-3 py-4 text-sm text-primary-foreground/60">
+            <p className="px-3 py-4 text-sm text-muted-foreground">
               {loading ? t("search.loading") : t("search.empty", { query })}
             </p>
           )}
@@ -115,7 +117,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
                     className={row}
                   >
                     {p.title}
-                    <span className="ml-2 text-xs text-primary-foreground/50">
+                    <span className="ml-2 text-xs text-muted-foreground">
                       {t(`format.${p.type}`)}
                     </span>
                   </Link>
@@ -152,7 +154,8 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

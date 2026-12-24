@@ -84,7 +84,7 @@ export function TwoStepSettings({ required = false }: { required?: boolean }) {
   const keepOne = state.isAdmin && state.factors.length === 1;
 
   return (
-    <section id="security" className="rounded-lg border border-border bg-card p-6">
+    <section id="security" className="rounded-2xl bg-card p-6">
       <h2 className="text-2xl font-semibold">Two-step sign-in</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         {on

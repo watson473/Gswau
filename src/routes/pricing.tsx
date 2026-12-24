@@ -38,7 +38,7 @@ function List({
   extra?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg bg-card p-6 shadow-card">
+    <div className="rounded-2xl bg-card p-6">
       <h2 className="text-2xl font-semibold">{title}</h2>
       <ul className="mt-4 space-y-2 text-sm">
         {items.map((i) => (
@@ -61,7 +61,7 @@ function Pricing() {
   const count = bookCount(products);
   const faq = [1, 2, 3, 4].map((n) => ({ q: t(`pricing.faq.q${n}`), a: t(`pricing.faq.a${n}`) }));
   return (
-    <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
+    <div className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
       <div className="text-center">
         <div className="flex justify-center">
           <Eyebrow>{t("pricing.eyebrow")}</Eyebrow>
@@ -105,7 +105,7 @@ function Pricing() {
       </div>
       <section className="mx-auto mt-16 max-w-3xl">
         <h2 className="text-3xl font-semibold">{t("pricing.faq.title")}</h2>
-        <div className="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
+        <div className="mt-6 divide-y divide-border rounded-2xl bg-card">
           {faq.map((f) => (
             <details key={f.q} className="group p-5">
               <summary className="cursor-pointer list-none font-semibold">{f.q}</summary>

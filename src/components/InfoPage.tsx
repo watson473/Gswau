@@ -14,7 +14,7 @@ export function InfoPage({
   children: ReactNode;
 }) {
   return (
-    <article className="mx-auto max-w-3xl px-5 py-16">
+    <article className="mx-auto max-w-3xl px-5 py-16 sm:py-24">
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{title}</h1>
       {updated && <p className="mt-3 text-sm text-muted-foreground">Last updated {updated}</p>}

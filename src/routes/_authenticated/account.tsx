@@ -105,12 +105,12 @@ function MembershipCard({ m, isMember }: { m: Membership | null; isMember: boole
   const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale) : "");
   if (!m || (!isMember && m.status === "ended"))
     return (
-      <div className="rounded-lg bg-navy-gradient p-6 text-primary-foreground sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div className="rounded-2xl bg-card p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
           <h2 className="text-2xl font-semibold">
             {m ? t("membership.status.ended") : t("membership.none.title")}
           </h2>
-          <p className="mt-1 text-sm text-primary-foreground/80">
+          <p className="mt-1 text-sm text-muted-foreground">
             {t("membership.none.body", { price: formatMoney(membershipPrices.monthly, locale) })}
           </p>
         </div>
@@ -129,7 +129,7 @@ function MembershipCard({ m, isMember }: { m: Membership | null; isMember: boole
           ? t("membership.endsOn", { date: date(m.current_period_end) })
           : "";
   return (
-    <div className="rounded-lg border border-border bg-card p-6 shadow-card">
+    <div className="rounded-2xl bg-card p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="eyebrow text-muted-foreground">{t("membership.title")}</div>
@@ -140,7 +140,7 @@ function MembershipCard({ m, isMember }: { m: Membership | null; isMember: boole
             <span
               className={`rounded-sm px-2 py-0.5 text-xs font-semibold ${
                 status === "active"
-                  ? "bg-gold text-navy-deep"
+                  ? "bg-gold-fill text-on-gold"
                   : status === "past_due"
                     ? "bg-crimson text-primary-foreground"
                     : "bg-secondary"
@@ -247,7 +247,7 @@ function Account() {
                     height={300}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-square w-full rounded-md object-cover shadow-card"
+                    className="aspect-square w-full rounded-md object-cover"
                   />
                 )}
                 <div className="mt-3 font-display text-lg leading-tight">{p.title}</div>

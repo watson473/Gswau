@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Calculator, Mic, Pause, SkipBack, SkipForward } from "lucide-react";
-import logo from "@/assets/brand/logo.webp";
+import logo from "@/assets/brand/logo-gold.webp";
 import type { Product } from "@/lib/catalog.functions";
 import { formatMoney } from "@/lib/catalog";
 import { calculateChairEarnings, CHAIR_EARNINGS_DEFAULTS } from "@/lib/chairEarnings";
@@ -76,7 +76,7 @@ function CountUp({ value, run, locale }: { value: number; run: boolean; locale: 
 
 function Cover({ src, show }: { src: string | null; show: boolean }) {
   return (
-    <div className="sc-cover aspect-square w-full overflow-hidden rounded-lg bg-navy ring-1 ring-gold/30">
+    <div className="sc-cover aspect-square w-full overflow-hidden rounded-lg bg-secondary">
       {src && show && (
         <img
           src={imageSrc(src, 480, 480)}
@@ -138,22 +138,20 @@ export function HeroShowcase({
     ),
     body: (
       <>
-        <div className="sc-cover relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklch,var(--gold)_22%,transparent),transparent_70%)] ring-1 ring-gold/40">
-          <span className="eyebrow absolute left-2.5 top-2.5 rounded-sm bg-gold/15 px-1.5 py-0.5 text-[0.5rem] text-gold">
+        <div className="sc-cover relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-surface">
+          <span className="eyebrow absolute left-2.5 top-2.5 rounded-sm bg-background px-1.5 py-0.5 text-[0.65rem] text-gold">
             {t("home.show.calc.example")}
           </span>
-          <Calculator className="h-6 w-6 text-gold/80" aria-hidden="true" />
-          <div className="mt-2 font-display text-[2.1rem] font-semibold leading-none text-gold">
+          <Calculator className="h-6 w-6 text-gold" aria-hidden="true" />
+          <div className="mt-2 font-display text-[2.1rem] font-semibold leading-none text-gold-display">
             <CountUp
               value={example.yearly}
               run={mounted && !reduced && current === 0}
               locale={locale}
             />
           </div>
-          <div className="mt-1 text-xs text-primary-foreground/75">
-            {t("home.show.calc.perYear")}
-          </div>
-          <p className="mt-3 px-3 text-center text-[0.55rem] leading-snug text-primary-foreground/60">
+          <div className="mt-1 text-xs text-muted-foreground">{t("home.show.calc.perYear")}</div>
+          <p className="mt-3 px-3 text-center text-[0.7rem] leading-snug text-muted-foreground">
             {t("home.show.calc.basis", {
               price: CHAIR_EARNINGS_DEFAULTS.price,
               clients: CHAIR_EARNINGS_DEFAULTS.clientsPerDay,
@@ -162,7 +160,7 @@ export function HeroShowcase({
             })}
           </p>
         </div>
-        <div className="sc-up eyebrow mt-3 text-[0.55rem] text-gold" style={up(0)}>
+        <div className="sc-up eyebrow mt-3 text-[0.7rem] text-gold" style={up(0)}>
           {t("home.show.calc.eyebrow")}
         </div>
         <div
@@ -192,7 +190,7 @@ export function HeroShowcase({
       body: (
         <>
           <Cover src={book.cover_image_url} show={coverShown("audiobook")} />
-          <div className="sc-up eyebrow mt-3 text-[0.55rem] text-gold" style={up(0)}>
+          <div className="sc-up eyebrow mt-3 text-[0.7rem] text-gold" style={up(0)}>
             {t("home.hero.phoneNow")}
           </div>
           <div
@@ -201,15 +199,15 @@ export function HeroShowcase({
           >
             {book.title}
           </div>
-          <div className="sc-up mt-3 h-1 overflow-hidden rounded-full bg-white/15" style={up(2)}>
-            <span className="sc-play block h-full w-2/5 origin-left rounded-full bg-gold-gradient" />
+          <div className="sc-up mt-3 h-1 overflow-hidden rounded-full bg-border" style={up(2)}>
+            <span className="sc-play block h-full w-2/5 origin-left rounded-full bg-gold-fill" />
           </div>
           <div
-            className="sc-up mt-3 flex items-center justify-center gap-5 text-primary-foreground/85"
+            className="sc-up mt-3 flex items-center justify-center gap-5 text-foreground"
             style={up(3)}
           >
             <SkipBack className="h-4 w-4" aria-hidden="true" />
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-gradient text-navy-deep">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-fill text-on-gold">
               <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
             </span>
             <SkipForward className="h-4 w-4" aria-hidden="true" />
@@ -235,7 +233,7 @@ export function HeroShowcase({
       body: (
         <>
           <Cover src={course.cover_image_url} show={coverShown("course")} />
-          <div className="sc-up eyebrow mt-3 text-[0.55rem] text-gold" style={up(0)}>
+          <div className="sc-up eyebrow mt-3 text-[0.7rem] text-gold" style={up(0)}>
             {t("home.show.course.eyebrow")}
           </div>
           <div
@@ -277,8 +275,8 @@ export function HeroShowcase({
         ),
       body: (
         <>
-          <div className="sc-cover relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-[radial-gradient(circle_at_50%_35%,color-mix(in_oklch,var(--gold)_20%,transparent),transparent_70%)] ring-1 ring-gold/40">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-gold-gradient text-navy-deep">
+          <div className="sc-cover relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-surface">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-gold-fill text-on-gold">
               <Mic className="h-6 w-6" aria-hidden="true" />
             </span>
             <div className="mt-4 flex h-8 items-end gap-1" aria-hidden="true">
@@ -290,16 +288,16 @@ export function HeroShowcase({
                 />
               ))}
             </div>
-            <div className="mt-3 font-display text-sm font-semibold text-primary-foreground/90">
+            <div className="mt-3 font-display text-sm font-semibold text-foreground">
               {podcastName}
             </div>
             {number && (
-              <div className="eyebrow mt-1 text-[0.5rem] text-gold">
+              <div className="eyebrow mt-1 text-[0.65rem] text-gold">
                 {t("home.show.podcast.number", { n: number })}
               </div>
             )}
           </div>
-          <div className="sc-up eyebrow mt-3 text-[0.55rem] text-gold" style={up(0)}>
+          <div className="sc-up eyebrow mt-3 text-[0.7rem] text-gold" style={up(0)}>
             {t("home.show.podcast.eyebrow")}
           </div>
           <div
@@ -371,10 +369,10 @@ export function HeroShowcase({
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
     >
-      <div className="rounded-[2.4rem] bg-gradient-to-b from-gold/70 via-gold/25 to-gold/50 p-[2px] shadow-[0_0_60px_-14px_var(--gold)]">
-        <div className="rounded-[2.3rem] bg-navy-deep p-2">
-          <div className="relative overflow-hidden rounded-[1.85rem] bg-navy-gradient px-4 pb-5 pt-7">
-            <span className="absolute left-1/2 top-2 h-1.5 w-14 -translate-x-1/2 rounded-full bg-white/15" />
+      <div className="rounded-[2.4rem] bg-border p-[2px] shadow-cover">
+        <div className="rounded-[2.3rem] bg-secondary p-2">
+          <div className="relative overflow-hidden rounded-[1.85rem] bg-background px-4 pb-5 pt-7">
+            <span className="absolute left-1/2 top-2 h-1.5 w-14 -translate-x-1/2 rounded-full bg-border" />
             <div className="flex items-center gap-2">
               <img
                 src={logo}

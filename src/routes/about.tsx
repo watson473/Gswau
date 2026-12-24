@@ -61,10 +61,10 @@ function About() {
       </p>
 
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link to="/library" className="btn-gold !no-underline !text-navy-deep">
+        <Link to="/library" className="btn-gold !no-underline !text-on-gold">
           Explore the library
         </Link>
-        <Link to="/pricing" className="btn-ghost !no-underline !text-foreground">
+        <Link to="/pricing" className="btn-ghost !no-underline">
           See membership
         </Link>
       </div>

@@ -16,7 +16,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import logo from "@/assets/brand/logo.webp";
+import logo from "@/assets/brand/logo-gold.webp";
 import { SiteSearch } from "@/components/SiteSearch";
 import { calculatorConfig } from "@/lib/calculator.config";
 import { podcastName } from "@/lib/podcast";
@@ -25,7 +25,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useT } from "@/i18n";
 
 // Header mark. Replace src/assets/brand/logo.png and run `npm run brand` for the favicons.
-// The header itself uses logo.webp, a small copy of that file.
+// The site itself uses logo-gold.webp: the same mark with its black background removed, so it sits
+// on white, on gray and on the dark footer.
 export function Logo({ size = 40 }: { size?: number }) {
   const { t } = useT();
   return (
@@ -75,29 +76,27 @@ export function Header() {
     <Link
       to={user ? "/account" : "/auth"}
       onClick={close}
-      className="whitespace-nowrap text-sm text-primary-foreground/85 transition hover:text-gold"
+      className="whitespace-nowrap text-sm text-foreground transition hover:text-gold"
     >
       {user ? t("nav.myLibrary") : t("nav.signIn")}
     </Link>
   );
   // A member has already joined, so the button is not offered to them.
   const join = !isMember && (
-    <Link
-      to="/pricing"
-      onClick={close}
-      className="btn-gold whitespace-nowrap !rounded-full !px-4 !py-2 text-sm"
-    >
+    <Link to="/pricing" onClick={close} className="btn-gold whitespace-nowrap !px-4 !py-2 text-sm">
       {t("nav.joinUs")}
     </Link>
   );
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/20 bg-navy-deep/95 text-primary-foreground backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-5">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" onClick={close}>
           <Logo />
           <div className="leading-tight">
-            <div className="font-display text-lg font-semibold">{t("brand.name")}</div>
-            <div className="eyebrow hidden text-[0.55rem] text-gold sm:block">
+            <div className="font-display text-lg font-semibold tracking-tight text-gold">
+              {t("brand.name")}
+            </div>
+            <div className="hidden text-[0.7rem] text-muted-foreground sm:block">
               {t("brand.tagline")}
             </div>
           </div>
@@ -107,7 +106,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="whitespace-nowrap text-primary-foreground/85 transition hover:text-gold"
+              className="whitespace-nowrap text-foreground transition hover:text-gold"
               activeProps={{ className: "text-gold" }}
             >
               {t(n.key)}
@@ -134,7 +133,7 @@ export function Header() {
             aria-controls="mobile-nav"
             aria-label={open ? t("nav.close") : t("nav.menu")}
             onClick={() => setOpen(!open)}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-primary-foreground/90 transition hover:text-gold lg:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-foreground transition hover:text-gold lg:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -153,7 +152,7 @@ export function Header() {
             id="mobile-nav"
             aria-label={t("nav.main")}
             inert={!open}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gold/20"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border"
           >
             <div className="mx-auto max-w-7xl px-5 py-2">
               <ul>
@@ -162,7 +161,7 @@ export function Header() {
                     <Link
                       to={n.to}
                       onClick={close}
-                      className="block py-3 text-base text-primary-foreground/90"
+                      className="block py-3 text-base text-foreground"
                       activeProps={{ className: "text-gold" }}
                     >
                       {t(n.key)}
@@ -177,7 +176,7 @@ export function Header() {
                   {t("nav.admin")}
                 </Link>
               )}
-              <div className="mt-2 flex items-center justify-between border-t border-gold/20 py-3">
+              <div className="mt-2 flex items-center justify-between border-t border-border py-3">
                 {account}
                 <ThemeToggle />
               </div>
@@ -236,7 +235,7 @@ function NavDropdown({ label, items }: { label: string; items: readonly MenuItem
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 whitespace-nowrap py-2 text-primary-foreground/85 transition hover:text-gold"
+        className="flex items-center gap-1 whitespace-nowrap py-2 text-foreground transition hover:text-gold"
       >
         {label}
         <ChevronDown
@@ -246,13 +245,13 @@ function NavDropdown({ label, items }: { label: string; items: readonly MenuItem
       </button>
       {open && (
         <div className="absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-2">
-          <ul className="glow-card rounded-lg bg-navy-deep p-2">
+          <ul className="rounded-xl border border-border bg-popover p-2 shadow-cover">
             {items.map(({ to, key, Icon }) => (
               <li key={key}>
                 <Link
                   to={to}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-md px-3 py-2.5 text-primary-foreground/90 transition hover:bg-gold/10 hover:text-gold"
+                  className="flex items-center gap-3 rounded-md px-3 py-2.5 text-foreground transition hover:bg-secondary hover:text-gold"
                 >
                   <Icon className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                   {t(key, { podcast: podcastName })}
@@ -277,7 +276,7 @@ function MobileGroup({
 }) {
   const { t } = useT();
   return (
-    <div className="mt-2 border-t border-gold/20 pt-3">
+    <div className="mt-2 border-t border-border pt-3">
       <div className="eyebrow text-gold">{label}</div>
       <ul className="mt-1">
         {items.map(({ to, key, Icon }) => (
@@ -285,7 +284,7 @@ function MobileGroup({
             <Link
               to={to}
               onClick={onPick}
-              className="flex items-center gap-3 py-3 text-base text-primary-foreground/90"
+              className="flex items-center gap-3 py-3 text-base text-foreground"
             >
               <Icon className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
               {t(key, { podcast: podcastName })}
@@ -325,7 +324,7 @@ function ThemeToggle() {
         window.dispatchEvent(new Event("gswau-theme"));
       }}
       aria-label={label}
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold transition hover:bg-gold/10"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-gold transition hover:bg-secondary"
     >
       <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
       <Moon className="h-4 w-4 dark:hidden" aria-hidden="true" />
@@ -334,10 +333,5 @@ function ThemeToggle() {
 }
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="eyebrow flex items-center gap-3 text-crimson">
-      <span className="h-px w-8 bg-crimson" />
-      {children}
-    </div>
-  );
+  return <div className="eyebrow text-gold">{children}</div>;
 }

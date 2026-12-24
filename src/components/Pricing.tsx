@@ -44,29 +44,21 @@ export function PricingPlans() {
         {plans.map((p) => (
           <div
             key={p.id}
-            className={`lift lift-box relative rounded-lg p-7 ${
-              p.featured
-                ? "bg-navy-gradient text-primary-foreground ring-2 ring-gold"
-                : "bg-card shadow-card"
+            className={`lift lift-box relative rounded-2xl p-8 ${
+              p.featured ? "bg-card ring-2 ring-gold" : "bg-card"
             }`}
           >
             {p.featured && (
-              <div className="eyebrow mb-3 inline-block rounded-sm bg-gold px-2 py-1 text-navy-deep">
+              <div className="eyebrow mb-3 inline-block rounded-full bg-gold-fill px-3 py-1 text-on-gold">
                 {t("pricing.annualBadge")}
               </div>
             )}
             <h3 className="text-2xl font-semibold">{p.name}</h3>
             <div className="mt-3 flex items-baseline gap-1">
               <span className="font-display text-5xl font-semibold">{p.price}</span>
-              <span className={p.featured ? "text-primary-foreground/75" : "text-muted-foreground"}>
-                {p.per}
-              </span>
+              <span className="text-muted-foreground">{p.per}</span>
             </div>
-            <p
-              className={`mt-2 text-sm ${p.featured ? "text-primary-foreground/75" : "text-muted-foreground"}`}
-            >
-              {p.note}
-            </p>
+            <p className="mt-2 text-sm text-muted-foreground">{p.note}</p>
             {isMember ? (
               <Link to="/account" className="btn-gold mt-6 w-full">
                 {t("pricing.openLibrary")}

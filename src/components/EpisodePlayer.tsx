@@ -4,7 +4,7 @@ import { track } from "@/lib/analytics";
 import { useT } from "@/i18n";
 
 // Spotify episode links play in Spotify's player; anything else is an audio file played in the
-// site's own navy and gold player. "large" is the big player with full-size artwork.
+// site's own player. "large" is the big player with full-size artwork.
 export function EpisodePlayer({
   url,
   title,
@@ -55,7 +55,7 @@ function clock(seconds: number) {
   return h ? `${h}:${String(m).padStart(2, "0")}:${rest}` : `${m}:${rest}`;
 }
 
-// The site's own navy and gold player (podcast episodes and audiobooks).
+// The site's own player (podcast episodes and audiobooks).
 export function AudioPlayer({
   url,
   title,
@@ -113,7 +113,7 @@ export function AudioPlayer({
         type="button"
         onClick={toggle}
         aria-label={playing ? t("player.pause") : t("player.play", { title })}
-        className={`grid shrink-0 place-items-center rounded-full bg-gold-gradient text-navy-deep shadow-lg transition hover:brightness-110 ${large ? "h-16 w-16" : "h-12 w-12"}`}
+        className={`grid shrink-0 place-items-center rounded-full bg-gold-fill text-on-gold transition hover:brightness-110 ${large ? "h-16 w-16" : "h-12 w-12"}`}
       >
         {playing ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
@@ -139,7 +139,7 @@ export function AudioPlayer({
           aria-label={t("player.seek")}
           className="w-full accent-[var(--gold)]"
         />
-        <div className="mt-1 flex justify-between text-xs text-primary-foreground/60">
+        <div className="mt-1 flex justify-between text-xs text-muted-foreground">
           <span>{clock(time)}</span>
           <span>{duration ? clock(duration) : (durationLabel ?? "")}</span>
         </div>
@@ -149,7 +149,7 @@ export function AudioPlayer({
 
   return (
     <div
-      className={`mt-4 rounded-xl bg-navy-deep p-4 text-primary-foreground ring-1 ring-gold/25 ${large ? "sm:p-5" : ""}`}
+      className={`mt-4 rounded-xl border border-border bg-background p-4 text-foreground ${large ? "sm:p-5" : ""}`}
       onContextMenu={(e) => e.preventDefault()}
     >
       <audio
@@ -186,7 +186,7 @@ export function AudioPlayer({
               height={220}
               loading="lazy"
               decoding="async"
-              className="aspect-square w-full max-w-[220px] rounded-lg object-cover ring-1 ring-gold/30"
+              className="aspect-square w-full max-w-[220px] rounded-lg object-cover"
             />
           )}
           {controls}

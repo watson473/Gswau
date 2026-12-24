@@ -72,7 +72,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-5 py-16">
+    <div className="mx-auto max-w-md px-5 py-16 sm:py-24">
       <h1 className="text-4xl font-semibold">
         {mode === "up" ? "Create your account" : mode === "forgot" ? "Reset password" : "Sign in"}
       </h1>
