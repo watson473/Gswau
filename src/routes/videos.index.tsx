@@ -153,7 +153,7 @@ function VideoCard({
         <button
           type="button"
           onClick={play}
-          className="group absolute inset-0"
+          className="group absolute inset-0 overflow-hidden rounded-xl"
           aria-label={`Watch here: ${video.title}`}
         >
           <img
@@ -163,7 +163,13 @@ function VideoCard({
             height={compact ? 180 : 720}
             loading="lazy"
             decoding="async"
-            className="h-full w-full rounded-xl object-cover"
+            className="h-full w-full scale-[1.02] object-cover"
+          />
+          {/* Thumbnails have a square frame drawn into the picture, which rounding cuts at the
+              corners. The scale above trims it and this outline follows the curve instead. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-xl border-2 border-foreground dark:border-border"
           />
           <span className="absolute inset-0 grid place-items-center">
             <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-fill text-on-gold shadow-lg transition group-hover:brightness-110">
