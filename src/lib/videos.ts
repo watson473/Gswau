@@ -77,6 +77,8 @@ export function youtubeEmbedUrl(id: string) {
   return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
 }
 
-export function youtubeThumbnailUrl(id: string) {
-  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// "max" is the full 1280 by 720 picture. YouTube does not make one for every video, so callers
+// need to fall back to "standard" (480 by 360), which always exists.
+export function youtubeThumbnailUrl(id: string, size: "max" | "standard" = "standard") {
+  return `https://i.ytimg.com/vi/${id}/${size === "max" ? "maxresdefault" : "hqdefault"}.jpg`;
 }

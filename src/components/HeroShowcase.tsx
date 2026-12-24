@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Calculator, Mic, Pause, SkipBack, SkipForward } from "lucide-react";
-import logo from "@/assets/brand/logo-gold.webp";
+import logo from "@/assets/brand/logo.webp";
 import type { Product } from "@/lib/catalog.functions";
 import { formatMoney } from "@/lib/catalog";
 import { calculateChairEarnings, CHAIR_EARNINGS_DEFAULTS } from "@/lib/chairEarnings";

@@ -16,7 +16,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import logo from "@/assets/brand/logo-gold.webp";
+import logo from "@/assets/brand/logo.webp";
 import { SiteSearch } from "@/components/SiteSearch";
 import { calculatorConfig } from "@/lib/calculator.config";
 import { podcastName } from "@/lib/podcast";
@@ -25,8 +25,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useT } from "@/i18n";
 
 // Header mark. Replace src/assets/brand/logo.png and run `npm run brand` for the favicons.
-// The site itself uses logo-gold.webp: the same mark with its black background removed, so it sits
-// on white, on gray and on the dark footer.
+// The site itself uses logo.webp: the same mark cropped to its gold ring, with the black kept inside.
 export function Logo({ size = 40 }: { size?: number }) {
   const { t } = useT();
   return (
@@ -90,16 +89,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-5">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5" onClick={close}>
-          <Logo />
-          <div className="leading-tight">
-            <div className="font-display text-lg font-semibold tracking-tight text-gold">
-              {t("brand.name")}
-            </div>
-            <div className="hidden text-[0.7rem] text-muted-foreground sm:block">
-              {t("brand.tagline")}
-            </div>
-          </div>
+        <Link to="/" className="flex shrink-0 items-center" onClick={close}>
+          <Logo size={52} />
         </Link>
         <nav aria-label={t("nav.main")} className="hidden items-center gap-6 text-sm lg:flex">
           {topLinks.map((n) => (

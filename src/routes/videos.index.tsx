@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { author } from "@/lib/catalog";
@@ -156,15 +156,7 @@ function VideoCard({
           className="group absolute inset-0 overflow-hidden rounded-xl"
           aria-label={`Watch here: ${video.title}`}
         >
-          <img
-            src={youtubeThumbnailUrl(video.id)}
-            alt=""
-            width={compact ? 320 : 1280}
-            height={compact ? 180 : 720}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full scale-[1.02] object-cover"
-          />
+          <Thumbnail id={video.id} />
           {/* Thumbnails have a square frame drawn into the picture, which rounding cuts at the
               corners. The scale above trims it and this outline follows the curve instead. */}
           <span
@@ -216,6 +208,29 @@ function VideoCard({
       {children}
       {actions}
     </article>
+  );
+}
+
+// Starts with the full-size picture so it stays sharp, and drops to the standard one when YouTube
+// has no full-size version. In that case YouTube answers with a 120 pixel gray placeholder.
+function Thumbnail({ id }: { id: string }) {
+  const [size, setSize] = useState<"max" | "standard">("max");
+  const check = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth <= 120) setSize("standard");
+  }, []);
+  return (
+    <img
+      ref={check}
+      src={youtubeThumbnailUrl(id, size)}
+      alt=""
+      width={1280}
+      height={720}
+      loading="lazy"
+      decoding="async"
+      onLoad={(event) => check(event.currentTarget)}
+      onError={() => setSize("standard")}
+      className="h-full w-full scale-[1.02] object-cover"
+    />
   );
 }
 
