@@ -25,9 +25,9 @@ import { shelfBooks } from "@/lib/shelf";
 // listen: https://www.pexels.com/photo/6700117/
 // learn:  https://www.pexels.com/photo/7584771/
 // raise:  https://www.pexels.com/photo/32351038/
-// barber: https://www.pexels.com/photo/7697287/
-import barberSmall from "@/assets/home/barber-720.webp";
-import barberLarge from "@/assets/home/barber-1200.webp";
+// class:  https://www.pexels.com/photo/8761335/
+import classSmall from "@/assets/home/class-720.webp";
+import classLarge from "@/assets/home/class-1200.webp";
 import listenSmall from "@/assets/home/listen-720.webp";
 import listenLarge from "@/assets/home/listen-1200.webp";
 import learnSmall from "@/assets/home/learn-720.webp";
@@ -215,8 +215,8 @@ function StartWithACourse({ courses }: { courses: Product[] }) {
     <section className="pt-28 sm:pt-32">
       <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 px-5 lg:grid-cols-2 lg:items-center">
         <img
-          src={barberLarge}
-          srcSet={`${barberSmall} 720w, ${barberLarge} 1200w`}
+          src={classLarge}
+          srcSet={`${classSmall} 720w, ${classLarge} 1200w`}
           sizes="(min-width: 1152px) 524px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
           alt={t("home.start.photoAlt")}
           width={1200}
