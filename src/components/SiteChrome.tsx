@@ -1,4 +1,4 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
+import { Link, useRouterState, type LinkProps } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Calculator,
@@ -20,8 +20,10 @@ import logo from "@/assets/brand/logo.webp";
 import wordmark from "@/assets/brand/wordmark.webp";
 import { AppBackButton, InstallMenuLink } from "@/components/InstallApp";
 import { SiteSearch } from "@/components/SiteSearch";
+import { socialIconPaths } from "@/components/socialIcons";
 import { calculatorConfig } from "@/lib/calculator.config";
 import { podcastName } from "@/lib/podcast";
+import { socialProfiles } from "@/lib/share";
 import { THEME_KEY, applyTheme } from "@/lib/theme";
 import { useAuth } from "@/hooks/useAuth";
 import { useT } from "@/i18n";
@@ -86,6 +88,7 @@ const topLinks = [
 export function Header() {
   const { user, isAdmin, isMember } = useAuth();
   const { t } = useT();
+  const home = useRouterState({ select: (s) => s.location.pathname === "/" });
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const account = (
@@ -138,6 +141,7 @@ export function Header() {
             {account}
           </div>
           {join}
+          {home && <HeaderSocial />}
           <button
             type="button"
             aria-expanded={open}
@@ -197,6 +201,33 @@ export function Header() {
         </div>
       </div>
     </header>
+  );
+}
+
+// Homepage only, on wide screens. The footer has the same links at every size.
+function HeaderSocial() {
+  const { t } = useT();
+  return (
+    <ul
+      aria-label={t("nav.social")}
+      className="ml-1 hidden items-center border-l border-border pl-2 xl:flex"
+    >
+      {socialProfiles.map((s) => (
+        <li key={s.name}>
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noopener"
+            aria-label={s.label}
+            className="grid h-9 w-7 place-items-center text-foreground transition hover:text-gold"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+              <path d={socialIconPaths[s.name]} fill="currentColor" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
