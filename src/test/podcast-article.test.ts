@@ -12,6 +12,7 @@ import {
   podcastPageUrl,
   raiseYourPricesArticle,
 } from "@/lib/podcast-articles";
+import { SITE_ORIGIN } from "@/lib/site";
 
 const articlePath = "/podcast/raise-your-prices-without-losing-your-chair";
 
@@ -41,7 +42,7 @@ describe("Episode 1 article", () => {
     expect(text).toContain("From clip-10, at 0:24");
     expect(text).toContain("(clip-07, 0:06–0:31)");
     expect(text).not.toMatch(/\/workspace\//);
-    expect(episodeArticleUrl(raiseYourPricesArticle)).toBe(`https://gswau.com${articlePath}`);
+    expect(episodeArticleUrl(raiseYourPricesArticle)).toBe(`${SITE_ORIGIN}${articlePath}`);
   });
 
   it("uses the pricing search phrases once, without a sales pitch", () => {
@@ -76,8 +77,8 @@ describe("Episode 1 article", () => {
       "FAQPage",
       "BreadcrumbList",
     ]);
-    expect(JSON.stringify(graph)).toContain("https://gswau.com/podcast");
-    expect(JSON.stringify(graph)).not.toContain("www.gswau.com");
+    expect(JSON.stringify(graph)).toContain(`${SITE_ORIGIN}/podcast`);
+    expect(JSON.stringify(graph)).not.toContain("https://gswau.com");
     const article = graph[0]!;
     expect(article.headline).toBe(raiseYourPricesArticle.title);
     expect(article.datePublished).toBe("2026-11-11");
