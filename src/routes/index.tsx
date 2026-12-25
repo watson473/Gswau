@@ -21,11 +21,11 @@ import { namedReviews } from "@/lib/reviews";
 import { originFromMatches, shareMeta } from "@/lib/share";
 import { shelfBooks } from "@/lib/shelf";
 
-// Photos for "what members get" and the courses. Pexels License: free to use, no credit needed.
+// Photos for "what members get" and the courses. Pexels and Unsplash: free to use, no credit needed.
 // listen: https://www.pexels.com/photo/6700117/
 // learn:  https://www.pexels.com/photo/7584771/
 // raise:  https://www.pexels.com/photo/32351038/
-// class:  https://www.pexels.com/photo/8761335/
+// class:  https://unsplash.com/photos/x1UvHQ-OWvw
 import classSmall from "@/assets/home/class-720.webp";
 import classLarge from "@/assets/home/class-1200.webp";
 import listenSmall from "@/assets/home/listen-720.webp";
