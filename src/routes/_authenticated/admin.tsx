@@ -1071,6 +1071,7 @@ function KitCheck() {
             ? `${r.email} is on Kit, state: ${r.subscriber.state} (added ${new Date(r.subscriber.created_at).toLocaleString()}).`
             : `${r.email} is not on Kit.`,
         );
+      if (r.subscriber) out.push(`Tags: ${r.tags?.length ? r.tags.join(", ") : "none"}.`);
       return out;
     });
   const send = () => run(async () => [`Kit: ${(await sendToKit({ data: { email } })).result}`]);
@@ -1422,11 +1423,6 @@ const settingFields = [
     key: "kit_form_id",
     label:
       "Kit form ID (optional): newsletter sign-ups are also added to this Kit form. The number in the form's address on Kit.",
-  },
-  {
-    key: "kit_mini_course_tag_id",
-    label:
-      "Kit tag ID for the free mini course (optional): sign-ups from /free-price-course get this tag. The number in the tag's address on Kit.",
   },
 ] as const;
 

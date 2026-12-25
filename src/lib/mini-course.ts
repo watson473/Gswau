@@ -2,6 +2,8 @@
 
 export const miniCoursePath = "/free-price-course";
 export const miniCourseSource = "mini-course";
+// The tag every mini course sign-up gets in Kit.
+export const miniCourseKitTag = "mini course";
 
 // Tagged so Gumroad credits a sale to this course. /join passes the tags on to the checkout link.
 export const miniCourseJoinUrl =

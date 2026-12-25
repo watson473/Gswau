@@ -5,7 +5,11 @@ import { publicClient } from "./public-client.server";
 
 const API = "https://api.kit.com/v4";
 
-async function kitPost(path: string, apiKey: string, body: Record<string, unknown>) {
+async function kitPost<T = unknown>(
+  path: string,
+  apiKey: string,
+  body: Record<string, unknown>,
+): Promise<T | null> {
   const res = await fetch(`${API}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Kit-Api-Key": apiKey },
@@ -15,6 +19,7 @@ async function kitPost(path: string, apiKey: string, body: Record<string, unknow
     const text = await res.text().catch(() => "");
     throw new Error(`Kit ${path}: ${res.status} ${text.slice(0, 200)}`);
   }
+  return (await res.json().catch(() => null)) as T | null;
 }
 
 async function kitGet<T>(path: string, apiKey: string): Promise<T> {
@@ -26,28 +31,37 @@ async function kitGet<T>(path: string, apiKey: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-type KitSubscriber = { email_address: string; state: string; created_at: string };
+type KitSubscriber = { id: number; email_address: string; state: string; created_at: string };
 export type KitCheckResult = {
   configured: boolean;
   account?: string;
   error?: string;
   email?: string | null;
   subscriber?: KitSubscriber | null;
+  tags?: string[];
 };
 
-// Admin > Email list: is the key accepted, and what state is this email in on Kit?
+// Admin > Email list: is the key accepted, and what state and tags does this email have on Kit?
 export async function kitCheck(email: string | null): Promise<KitCheckResult> {
   const apiKey = process.env["KIT_API_KEY"];
   if (!apiKey) return { configured: false };
   try {
     const { account } = await kitGet<{ account: { name: string } }>("/account", apiKey);
     let subscriber: KitSubscriber | null = null;
+    let tags: string[] = [];
     if (email) {
       const qs = new URLSearchParams({ email_address: email, status: "all" });
       const res = await kitGet<{ subscribers: KitSubscriber[] }>(`/subscribers?${qs}`, apiKey);
       subscriber = res.subscribers[0] ?? null;
+      if (subscriber) {
+        const found = await kitGet<{ tags: { name: string }[] }>(
+          `/subscribers/${subscriber.id}/tags`,
+          apiKey,
+        );
+        tags = found.tags.map((tag) => tag.name);
+      }
     }
-    return { configured: true, account: account.name, email, subscriber };
+    return { configured: true, account: account.name, email, subscriber, tags };
   } catch (err) {
     return { configured: true, error: err instanceof Error ? err.message : String(err) };
   }
@@ -66,6 +80,11 @@ export type KitSignupExtras = {
    * A missing setting or a rejected tag is skipped and never fails the signup.
    */
   tagSettingKey?: string;
+  /**
+   * Kit tag to apply by name. Kit creates it the first time and returns the same tag after that.
+   * Unlike tagSettingKey, a tag that cannot be applied fails the call, so the caller can retry.
+   */
+  tagName?: string;
 };
 
 // Body for POST /subscribers. With no extras this is the footer payload.
@@ -116,6 +135,11 @@ export async function addToKit(
     } catch (err) {
       console.error("[kit] tag was not applied", err);
     }
+  }
+  if (extras?.tagName) {
+    const made = await kitPost<{ tag: { id: number } }>("/tags", apiKey, { name: extras.tagName });
+    if (!made?.tag?.id) throw new Error("Kit /tags: no tag in the answer");
+    await kitPost(`/tags/${made.tag.id}/subscribers`, apiKey, { email_address: email });
   }
   const { data } = await publicClient()
     .from("site_settings")
