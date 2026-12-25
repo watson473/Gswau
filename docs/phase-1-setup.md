@@ -30,8 +30,9 @@ the **Pro** plan for the live site.
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API keys → secret key | **yes** |
 | `GUMROAD_ACCESS_TOKEN` | Gumroad → Settings → Advanced → Applications → your app → access token | **yes** |
 | `GUMROAD_WEBHOOK_SECRET` | a random string: run `openssl rand -hex 24` in your own Terminal | **yes** |
+| `KIT_API_KEY` | Kit → Settings → Developer → a v4 API key. Without it, sign-ups stay on the site list and never reach Kit | **yes** |
 
-Never put the three secret values in `.env`, the code, or chat.
+Never put the secret values in `.env`, the code, or chat.
 
 6. Redeploy (Deployments → ⋯ → Redeploy) so the variables take effect.
 7. Supabase → Authentication → URL Configuration: add the Vercel address to **Redirect URLs**
