@@ -1423,6 +1423,11 @@ const settingFields = [
     label:
       "Kit form ID (optional): newsletter sign-ups are also added to this Kit form. The number in the form's address on Kit.",
   },
+  {
+    key: "kit_mini_course_tag_id",
+    label:
+      "Kit tag ID for the free mini course (optional): sign-ups from /free-price-course get this tag. The number in the tag's address on Kit.",
+  },
 ] as const;
 
 function SettingsAdmin() {

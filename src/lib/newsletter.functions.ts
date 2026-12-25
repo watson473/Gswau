@@ -3,6 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { calculatorConfig } from "./calculator.config";
 import { calculateChairEarnings, kitFieldsForEstimate } from "./chairEarnings";
+import { miniCourseSource } from "./mini-course";
 import { publicClient } from "./public-client.server";
 
 const calculatorInput = z.object({
@@ -20,6 +21,7 @@ const calculatorInput = z.object({
 // Newsletter and free-book sign-ups: saved to the site's email list, then sent to Kit.
 // A Kit problem never fails the sign-up; the site's list keeps every email either way.
 // The footer sends email, name, and source only. The calculator may also send `calculator`.
+// The free mini course sends its source, and gets its own Kit tag when one is set in Admin > Settings.
 export const subscribeNewsletter = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
@@ -27,9 +29,9 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
         email: z.string().trim().toLowerCase().email().max(255),
         name: z.string().trim().max(100).optional(),
         source: z.string().min(1).max(100),
-        // Calculator only. Left empty by a person. A filled value is ignored as a bot.
+        // Calculator and mini course. Left empty by a person. A filled value is ignored as a bot.
         honeypot: z.string().max(200).optional(),
-        // Calculator only. Page address, including UTMs, used as the Kit referrer.
+        // Calculator and mini course. Page address, including UTMs, used as the Kit referrer.
         pageUrl: z.string().trim().max(1000).optional(),
         calculator: calculatorInput.optional(),
       })
@@ -51,6 +53,10 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
           fields: kitFieldsForEstimate(estimate),
           ...(calculatorConfig.requireEmailConfirmation ? { state: "inactive" as const } : {}),
           tagSettingKey: "kit_calculator_tag_id",
+        });
+      } else if (data.source === miniCourseSource) {
+        await addToKit(data.email, pageReferrer(origin, data.pageUrl), data.name || undefined, {
+          tagSettingKey: "kit_mini_course_tag_id",
         });
       } else {
         await addToKit(data.email, origin, data.name || undefined);
