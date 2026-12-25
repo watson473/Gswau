@@ -13,6 +13,7 @@ import {
   socialProfiles,
   twitterSite,
 } from "@/lib/share";
+import { SITE_ORIGIN } from "@/lib/site";
 import { Route as RootRoute } from "@/routes/__root";
 import { Route as AboutRoute } from "@/routes/about";
 import { Route as AuthRoute } from "@/routes/auth";
@@ -229,7 +230,14 @@ function expectShareTags(
 }
 
 const rootHead = renderHead(RootRoute.options.head as HeadFn, {
-  loaderData: { origin: "https://gswau.com" },
+  loaderData: { origin: SITE_ORIGIN },
+});
+
+describe("Site address", () => {
+  // gswau.com redirects to www, so every public link should use www directly.
+  it("is the www address the site is served from", () => {
+    expect(SITE_ORIGIN).toBe("https://www.gswau.com");
+  });
 });
 
 describe("Share image", () => {
@@ -239,7 +247,7 @@ describe("Share image", () => {
       height: SHARE_IMAGE_HEIGHT,
     });
     expect(pngSize("public/icon-512.png")).toEqual({ width: 512, height: 512 });
-    expect(defaultShareImage()).toBe("https://gswau.com/og-image.png");
+    expect(defaultShareImage()).toBe(`${SITE_ORIGIN}/og-image.png`);
   });
 });
 
@@ -248,7 +256,7 @@ describe("Structured data facts", () => {
     const organization = organizationNode();
     expect(organization.name).toBe("GSWAU");
     expect(organization.alternateName).toContain("GSW Augustin University");
-    expect(organization.url).toBe("https://gswau.com/");
+    expect(organization.url).toBe(`${SITE_ORIGIN}/`);
     expect(organization.sameAs).toEqual(socialProfiles.map((profile) => profile.url));
     expect(organization.email).toBe("gswauniversity@gmail.com");
     expect(organization.telephone).toBe("+19174103384");
@@ -348,7 +356,7 @@ describe("Public pages", () => {
     ({ path, head, ctx, type }) => {
       const merged = mergeHeads([rootHead, renderHead(head, ctx)]);
       expectShareTags(merged, path, type ? { type } : {});
-      expect(JSON.stringify(merged.scripts)).not.toContain("www.gswau.com");
+      expect(JSON.stringify(merged.scripts)).not.toContain("https://gswau.com");
     },
   );
 
@@ -413,7 +421,7 @@ describe("Public pages", () => {
       episode: { url: string }[];
     };
     expect(series.episode[0]?.url).toBe(
-      "https://gswau.com/podcast/raise-your-prices-without-losing-your-chair",
+      `${SITE_ORIGIN}/podcast/raise-your-prices-without-losing-your-chair`,
     );
 
     const episode = mergeHeads([

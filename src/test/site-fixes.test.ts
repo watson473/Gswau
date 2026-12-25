@@ -9,6 +9,7 @@ import {
 } from "@/lib/catalog";
 import { gumroadStore, onStore } from "@/lib/gumroad-store";
 import { annualCheckoutUrl } from "@/components/Pricing";
+import { SITE_ORIGIN } from "@/lib/site";
 import { publicPaths, sitemapXml } from "@/lib/sitemap";
 import en from "@/i18n/locales/en.json";
 
@@ -85,13 +86,13 @@ describe("Sitemap", () => {
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
-    expect(xml).toContain("<loc>https://gswau.com/</loc>");
-    expect(xml).toContain("<loc>https://gswau.com/programs</loc>");
-    expect(xml).toContain("<loc>https://gswau.com/calculator</loc>");
-    expect(xml).toContain("<loc>https://gswau.com/podcast</loc>");
-    expect(xml).toContain("<loc>https://gswau.com/videos</loc>");
-    expect(xml).toContain("<loc>https://gswau.com/guides/how-to-price-barber-services</loc>");
-    expect(xml).toContain("<loc>https://gswau.com/pricing</loc>");
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/</loc>`);
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/programs</loc>`);
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/calculator</loc>`);
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/podcast</loc>`);
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/videos</loc>`);
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/guides/how-to-price-barber-services</loc>`);
+    expect(xml).toContain(`<loc>${SITE_ORIGIN}/pricing</loc>`);
     expect(xml).not.toContain("/admin");
     expect(xml).not.toContain("/account");
     expect(xml).not.toContain("/auth");
