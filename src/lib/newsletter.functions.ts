@@ -18,11 +18,14 @@ const calculatorInput = z.object({
   commissionPct: z.number().finite(),
 });
 
+type KitOutcome = "sent" | "failed" | "off";
+
 // Newsletter and free-book sign-ups: saved to the site's email list, then sent to Kit.
 // A Kit problem never fails the sign-up; the site's list keeps every email either way.
 // The footer sends email, name, and source only. The calculator may also send `calculator`.
 // Free mini course sign-ups are tagged "mini course" in Kit, and tried twice.
-// `kit` tells the caller whether Kit accepted the sign-up (and the tag, for the mini course).
+// `kit` tells the caller what Kit did: "sent" (with the tag, for the mini course), "failed", or
+// "off" when this deployment has no KIT_API_KEY.
 export const subscribeNewsletter = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
@@ -39,13 +42,14 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data }) => {
-    if (data.honeypot?.trim()) return { ok: true, kit: false };
+    if (data.honeypot?.trim()) return { ok: true, kit: "off" as KitOutcome };
 
     const { error } = await publicClient()
       .from("leads")
       .insert({ email: data.email, source: data.source });
     if (error) throw new Error("Could not save your email");
     let result = "";
+    let kit: KitOutcome = "off";
     try {
       const { addToKit } = await import("./kit.server");
       const origin = new URL(getRequest().url).origin;
@@ -74,10 +78,12 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
       } else {
         result = await addToKit(data.email, origin, data.name || undefined);
       }
+      if (result === "added to kit") kit = "sent";
     } catch (err) {
+      kit = "failed";
       console.error("[kit]", err);
     }
-    return { ok: true, kit: result === "added to kit" };
+    return { ok: true, kit };
   });
 
 function pageReferrer(origin: string, pageUrl: string | undefined) {
