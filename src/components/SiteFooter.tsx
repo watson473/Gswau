@@ -35,17 +35,17 @@ const companyLinks = [
 
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // The homepage signup sits in the hero. Other pages keep this strip.
-  const showStrip = pathname !== "/";
+  const home = pathname === "/";
   return (
     <>
-      {showStrip && <NewsletterStrip />}
-      <Footer />
+      {/* On the homepage the price section above is already gray, so the strip is white there. */}
+      <NewsletterStrip gray={!home} />
+      <Footer home={home} />
     </>
   );
 }
 
-function NewsletterStrip() {
+function NewsletterStrip({ gray }: { gray: boolean }) {
   const { t } = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -54,8 +54,13 @@ function NewsletterStrip() {
     "w-full rounded-full border border-input bg-background px-5 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none";
 
   return (
-    <section id="newsletter" className="section-gray px-5 py-16 sm:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
+    <section
+      id="newsletter"
+      className={`${gray ? "section-gray px-5" : "scroll-mt-16"} py-16 sm:py-24`}
+    >
+      <div
+        className={`mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-10 ${gray ? "" : "px-5"}`}
+      >
         <div>
           <div className="eyebrow text-gold">{t("footer.news.eyebrow")}</div>
           <h2 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">
@@ -129,7 +134,7 @@ function Heading({ children }: { children: React.ReactNode }) {
   return <h3 className="eyebrow mb-5 text-gold">{children}</h3>;
 }
 
-function Footer() {
+function Footer({ home }: { home: boolean }) {
   const { t } = useT();
   const link = "text-white/70 transition hover:text-gold";
   return (
@@ -141,7 +146,7 @@ function Footer() {
             <span className="font-display text-2xl text-white">GSWAU</span>
           </Link>
           <p className="mt-5 max-w-xs leading-relaxed">
-            {t("footer.about", { author: author.name })}
+            {home ? t("footer.aboutHome") : t("footer.about", { author: author.name })}
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {socialProfiles.map((s) => (

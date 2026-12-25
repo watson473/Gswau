@@ -1,49 +1,51 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Fragment, useState } from "react";
+import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { bookCount, formatPlanAmount, membershipPrices } from "@/lib/catalog";
 import {
-  ArrowRight,
-  ChevronRight,
-  GraduationCap,
-  Headphones,
-  Mic,
-  Newspaper,
-  Video,
-} from "lucide-react";
-import { author, bookCount } from "@/lib/catalog";
-import {
-  episodesQuery,
   lessonCountQuery,
-  postsQuery,
   productsQuery,
   settingsQuery,
   testimonialsQuery,
   type Product,
 } from "@/lib/catalog.functions";
-import type { PodcastEpisode } from "@/lib/podcast";
-import { BookCard, Stars } from "@/components/Cards";
+import { BookShelf } from "@/components/BookShelf";
+import { Stars } from "@/components/Cards";
 import { GoldText } from "@/components/GoldText";
-import { HeroNewsletter } from "@/components/HeroNewsletter";
-import { HeroShowcase } from "@/components/HeroShowcase";
-import { LatestPodcasts } from "@/components/LatestPodcasts";
-import { LatestPosts } from "@/components/LatestPosts";
-import { NewRibbon } from "@/components/NewRibbon";
+import { PlayRing, RisingPrices, SoundBars } from "@/components/HomeMotifs";
 import { PricingPlans } from "@/components/Pricing";
-import { Slider } from "@/components/Slider";
+import { useAuth } from "@/hooks/useAuth";
 import { createTranslator, defaultLocale, useT } from "@/i18n";
-import { isNewlyPublished, NEW_WINDOW_DAYS } from "@/lib/new-drop";
+import { imageSrc } from "@/lib/display";
+import { namedReviews } from "@/lib/reviews";
 import { originFromMatches, shareMeta } from "@/lib/share";
-import { VIDEOS_TAB_LAUNCHED_AT } from "@/lib/videos";
+import { shelfBooks } from "@/lib/shelf";
+
+// Photos for "what members get", cropped square. Pexels License: free to use, no credit needed.
+// listen: https://www.pexels.com/photo/6700117/
+// learn:  https://www.pexels.com/photo/7584771/
+// raise:  https://www.pexels.com/photo/32351038/
+import listenSmall from "@/assets/home/listen-720.webp";
+import listenLarge from "@/assets/home/listen-1200.webp";
+import learnSmall from "@/assets/home/learn-720.webp";
+import learnLarge from "@/assets/home/learn-1200.webp";
+import raiseSmall from "@/assets/home/raise-720.webp";
+import raiseLarge from "@/assets/home/raise-1200.webp";
 
 const t0 = createTranslator(defaultLocale);
 
-// Member photos for the trust strip, once there are real ones (with their permission). They appear
-// inside the gold pill. It stays text only until then: no stock or made-up faces.
-const memberPhotos: string[] = [];
+// The photo beside the courses. It must be a real photo that needs no credit. The section is laid
+// out without a photo until one is set here.
+const classPhoto: { src: string; alt: string; width: number; height: number } | null = null;
+
+const courseCount = (products: Product[]) => products.filter((p) => p.type === "course").length;
 
 export const Route = createFileRoute("/")({
   head: ({ loaderData, matches }) => {
+    const products = loaderData?.[0];
     const description = t0("home.meta.description", {
-      count: loaderData ? bookCount(loaderData[0]) : 23,
+      count: products ? bookCount(products) : 23,
+      courses: products ? courseCount(products) : 3,
     });
     return shareMeta({
       title: t0("home.meta.title"),
@@ -56,330 +58,269 @@ export const Route = createFileRoute("/")({
     Promise.all([
       context.queryClient.ensureQueryData(productsQuery),
       context.queryClient.ensureQueryData(testimonialsQuery),
-      context.queryClient.ensureQueryData(episodesQuery),
       context.queryClient.ensureQueryData(settingsQuery),
-      context.queryClient.ensureQueryData(postsQuery),
       context.queryClient.ensureQueryData(lessonCountQuery),
     ]),
   component: Index,
 });
 
+const h2 = "text-[clamp(2.125rem,4.6vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.025em]";
+
 function Index() {
   const { t } = useT();
+  const [paused, setPaused] = useState(false);
   const { data: products } = useSuspenseQuery(productsQuery);
-  const { data: testimonials } = useSuspenseQuery(testimonialsQuery);
-  const { data: episodes } = useSuspenseQuery(episodesQuery);
-  const { data: posts } = useSuspenseQuery(postsQuery);
+  const books = bookCount(products);
+
+  return (
+    <div data-motion={paused ? "paused" : undefined}>
+      <Hero />
+      <BookShelf books={shelfBooks(products)} count={books} />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 pt-3">
+        <Link to="/library" className="py-2.5 underline underline-offset-4 !text-foreground">
+          {t("home.shelf.all", { count: books })}
+        </Link>
+        <button
+          type="button"
+          onClick={() => setPaused(!paused)}
+          className="min-h-11 px-1 text-muted-foreground transition hover:text-foreground motion-reduce:hidden"
+        >
+          {paused ? t("home.motion.play") : t("home.motion.pause")}
+        </button>
+      </div>
+      <WhatMembersGet books={books} courses={courseCount(products)} />
+      <StartWithACourse courses={products.filter((p) => p.type === "course")} />
+      <Reviews />
+      <Price />
+    </div>
+  );
+}
+
+function Hero() {
+  const { t, locale } = useT();
+  const { isMember } = useAuth();
+  return (
+    <section className="px-5 pt-16 text-center sm:pt-20 lg:pt-24">
+      <h1 className="mx-auto max-w-[960px] text-[clamp(2.125rem,10.4vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.025em] sm:text-[clamp(3rem,7.4vw,5.75rem)]">
+        {/* Each sentence stays whole: three lines on a phone, two on a wide screen. */}
+        {t("home.hero.title")
+          .split("|")
+          .map((line) => (
+            <Fragment key={line}>
+              <span className="block whitespace-nowrap sm:inline">{line.trim()}</span>{" "}
+            </Fragment>
+          ))}
+      </h1>
+      <p className="mx-auto mt-7 max-w-[560px] text-balance text-xl leading-snug text-muted-foreground sm:text-[1.375rem]">
+        {t("home.hero.lead")}
+      </p>
+      <Link
+        to={isMember ? "/account" : "/pricing"}
+        className="btn-gold mt-9 !px-8 !py-4 !text-[1.1875rem]"
+      >
+        {isMember ? t("pricing.openLibrary") : t("home.cta.membership")}
+      </Link>
+      {/* Members see no price. The line keeps its height, so nothing jumps when they are known. */}
+      <p className="mt-3.5 min-h-6 text-base text-muted-foreground">
+        {!isMember &&
+          t("home.hero.price", { price: formatPlanAmount(membershipPrices.monthly, locale) })}
+      </p>
+    </section>
+  );
+}
+
+function WhatMembersGet({ books, courses }: { books: number; courses: number }) {
+  const { t } = useT();
   const { data: lessons } = useSuspenseQuery(lessonCountQuery);
-
-  const audiobooks = products.filter((p) => p.type === "ebook" || p.type === "audiobook");
-  const courses = products.filter((p) => p.type === "course");
-  const newest = [...audiobooks]
-    .sort((a, b) => b.created_at.localeCompare(a.created_at))
-    .slice(0, 6);
-  const phoneBook = audiobooks.find((p) => p.is_featured) ?? audiobooks[0];
-  const stats = [
-    { key: "home.trust.audiobooks", count: bookCount(products) },
-    { key: "home.trust.courses", count: courses.length },
-    { key: "home.trust.lessons", count: lessons },
-    { key: "home.trust.posts", count: posts.length },
-  ].filter((s) => s.count > 0);
-
+  const items = [
+    {
+      link: { to: "/library" },
+      photo: { small: listenSmall, large: listenLarge },
+      sign: <SoundBars />,
+      label: t("home.get.audiobooks.label"),
+      title: t("home.get.audiobooks", { count: books }),
+      line: t("home.get.audiobooks.line"),
+    },
+    {
+      link: { to: "/courses" },
+      photo: { small: learnSmall, large: learnLarge },
+      sign: <PlayRing />,
+      label: t("home.get.courses.label"),
+      title: t("home.get.courses", { count: courses }),
+      line: t("home.get.courses.line", { count: lessons }),
+    },
+    {
+      link: { to: "/library/$slug", params: { slug: "the-price-shift-course" } },
+      photo: { small: raiseSmall, large: raiseLarge },
+      sign: <RisingPrices />,
+      label: t("home.get.priceShift.label"),
+      title: t("home.get.priceShift"),
+      line: t("home.get.priceShift.line"),
+    },
+  ] satisfies ({ link: LinkProps } & Record<string, unknown>)[];
   return (
-    <div>
-      <Hero book={phoneBook} courses={courses} episodes={episodes} />
-      <TrustStrip stats={stats} />
-      <ResourcesAndNewest newest={newest} />
-      <PremiumCourses courses={courses} />
-      <LatestPosts posts={posts} />
-      <LatestPodcasts episodes={episodes} />
-
-      {testimonials.length > 0 && (
-        <section className="py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl px-5">
-            <SectionHead eyebrow={t("home.reviews.eyebrow")} title={t("home.reviews.title")} />
-            <div
-              className={`mt-10 grid gap-6 ${
-                testimonials.length < 3 ? "max-w-2xl" : "md:grid-cols-3"
-              }`}
-            >
-              {testimonials.map((r) => (
-                <blockquote key={r.id} className="tile tile-hover rounded-2xl p-6">
-                  <Stars n={r.rating} />
-                  <p className="mt-3 font-display text-xl italic">“{r.quote}”</p>
-                  <footer className="mt-3 text-sm text-muted-foreground">
-                    {r.name}
-                    {r.location ? `, ${r.location}` : ""}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-5">
-          <div className="text-center">
-            <div className="eyebrow text-gold">{t("home.pricing.eyebrow")}</div>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
-              <GoldText text={t("home.pricing.title")} />
-            </h2>
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <PricingPlans />
-          </div>
-        </div>
-      </section>
-
-      <section className="section-gray px-5 py-16 sm:py-24">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-3xl font-semibold sm:text-4xl">
-              <GoldText text={t("home.calc.title")} />
-            </h2>
-            <p className="mt-2 text-muted-foreground">{t("home.calc.line")}</p>
-          </div>
-          <Link to="/calculator" className="btn-ghost shrink-0">
-            {t("home.cta.calculator")}
-          </Link>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function SectionHead({
-  eyebrow,
-  title,
-  action,
-}: {
-  eyebrow: string;
-  title: string;
-  action?: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <div className="eyebrow text-gold">{eyebrow}</div>
-        <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">
-          <GoldText text={title} />
+    <section className="pt-24 sm:pt-28">
+      <div className="mx-auto max-w-6xl px-5">
+        <h2 className={`max-w-[720px] text-balance ${h2}`}>
+          <GoldText text={t("home.get.title")} />
         </h2>
-      </div>
-      {action}
-    </div>
-  );
-}
-
-function Hero({
-  book,
-  courses,
-  episodes,
-}: {
-  book: Product | undefined;
-  courses: Product[];
-  episodes: PodcastEpisode[];
-}) {
-  const { t } = useT();
-  return (
-    <section className="overflow-hidden">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 sm:py-24 lg:grid-cols-[1.15fr_auto_0.85fr] lg:items-center lg:gap-14 lg:py-32">
-        <div data-no-reveal>
-          <div className="eyebrow text-gold">{t("home.hero.eyebrow")}</div>
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-            <GoldText text={t("home.hero.welcome")} />
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground sm:text-xl">
-            <GoldText text={t("home.hero.line")} />
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link to="/pricing" className="btn-gold">
-              {t("home.cta.membership")}
+        <div className="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-3 sm:gap-4 lg:gap-6">
+          {items.map((item) => (
+            <Link
+              key={item.title}
+              {...item.link}
+              className="tile group flex flex-col overflow-hidden rounded-2xl"
+            >
+              {/* The photo sits beside the words that say the same thing, so it needs no alt text. */}
+              <div className="overflow-hidden">
+                <img
+                  src={item.photo.large}
+                  srcSet={`${item.photo.small} 720w, ${item.photo.large} 1200w`}
+                  sizes="(min-width: 1152px) 355px, (min-width: 640px) 31vw, calc(100vw - 40px)"
+                  alt=""
+                  width={1200}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                />
+              </div>
+              <div className="relative flex-1 px-5 pb-7 pt-10 lg:px-7 lg:pb-8 lg:pt-11">
+                <span className="absolute -top-8 left-5 grid h-16 w-16 place-items-center rounded-full bg-gold-fill ring-4 ring-card lg:left-7">
+                  {item.sign}
+                </span>
+                <span className="eyebrow block text-gold">{item.label}</span>
+                <h3 className="mt-2 text-2xl font-semibold leading-tight transition group-hover:text-gold lg:text-[1.75rem]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-muted-foreground lg:text-lg">{item.line}</p>
+              </div>
             </Link>
-            <Link to="/about" className="btn-ghost">
-              {t("home.cta.learnMore")}
-            </Link>
-          </div>
-          <HeroNewsletter />
-        </div>
-
-        <HeroShowcase book={book} courses={courses} episodes={episodes} />
-
-        <div data-no-reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <Link to="/courses" className="tile group block rounded-2xl p-6">
-            <GraduationCap className="h-7 w-7 text-gold" aria-hidden="true" />
-            <h2 className="mt-3 text-2xl font-semibold transition group-hover:text-gold">
-              {t("home.tile.invest.title")}
-            </h2>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              {t("home.tile.invest.body", { author: author.name })}
-            </p>
-          </Link>
-          <div className="tile tile-hover rounded-2xl p-6">
-            <Mic className="h-7 w-7 text-gold" aria-hidden="true" />
-            <h2 className="mt-3 text-2xl font-semibold">{t("home.tile.content.title")}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              {t("home.tile.content.body")}
-            </p>
-            <div className="mt-3 flex gap-5 text-sm font-semibold text-gold">
-              <Link to="/podcast" className="inline-flex items-center gap-1 hover:underline">
-                {t("home.tile.content.podcast")}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-              <Link to="/blog" className="inline-flex items-center gap-1 hover:underline">
-                {t("home.tile.content.blog")}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function TrustStrip({ stats }: { stats: { key: string; count: number }[] }) {
+function StartWithACourse({ courses }: { courses: Product[] }) {
   const { t } = useT();
-  const middle = Math.ceil(stats.length / 2);
-  const stat = (s: { key: string; count: number }) => (
-    <div key={s.key} className="text-center">
-      <div className="font-display text-4xl font-semibold leading-none text-gold-display">
-        {s.count}
-      </div>
-      <div className="mt-1 text-sm text-muted-foreground">{t(s.key, { count: s.count })}</div>
-    </div>
-  );
+  if (courses.length === 0) return null;
+  // A course added later has no line of its own yet, so it shows its subtitle.
+  const line = (c: Product) => {
+    const key = `home.start.${c.slug}`;
+    const text = t(key);
+    return text === key ? c.subtitle : text;
+  };
   return (
-    <section className="section-gray">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-x-6 gap-y-8 px-5 py-12 lg:flex lg:justify-between">
-        <div className="order-2 col-span-2 grid grid-cols-2 gap-6 lg:order-none lg:flex lg:gap-12">
-          {stats.slice(0, middle).map(stat)}
-        </div>
-        <div className="order-1 col-span-2 flex justify-center lg:order-none">
-          <Link
-            to="/calculator"
-            className="group inline-flex min-h-11 max-w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-gold-fill px-6 py-3 text-center text-sm font-semibold leading-snug text-on-gold transition duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-          >
-            {memberPhotos.length > 0 && (
-              <span className="hidden shrink-0 -space-x-2 sm:flex">
-                {memberPhotos.map((src) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt=""
-                    width={28}
-                    height={28}
-                    loading="lazy"
-                    className="h-7 w-7 rounded-full object-cover ring-2 ring-background"
-                  />
-                ))}
-              </span>
-            )}
-            <span className="text-balance">{t("home.trust.pill")}</span>
-            <ArrowRight
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-        <div className="order-3 col-span-2 grid grid-cols-2 gap-6 lg:order-none lg:flex lg:gap-12">
-          {stats.slice(middle).map(stat)}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ResourcesAndNewest({ newest }: { newest: Product[] }) {
-  const { t } = useT();
-  const { data: episodes } = useSuspenseQuery(episodesQuery);
-  const podcastIsNew = isNewlyPublished(episodes[0]?.publishedAt);
-  const videosTabIsNew = isNewlyPublished(VIDEOS_TAB_LAUNCHED_AT);
-  const resources = [
-    { to: "/library", key: "home.resources.audiobooks", Icon: Headphones },
-    { to: "/courses", key: "home.resources.courses", Icon: GraduationCap },
-    { to: "/podcast", key: "home.resources.podcast", Icon: Mic },
-    { to: "/videos", key: "home.resources.videos", Icon: Video },
-    { to: "/blog", key: "home.resources.blog", Icon: Newspaper },
-  ] as const;
-  return (
-    <section className="py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[300px_1fr] lg:items-start">
-        <aside className="tile rounded-2xl p-6 lg:sticky lg:top-24">
-          <h2 className="text-3xl font-semibold leading-tight">
-            <GoldText text={t("home.resources.title")} />
-          </h2>
-          <ul className="mt-5 space-y-1">
-            {resources.map(({ to, key, Icon }) => (
-              <li key={key}>
+    <section className="pt-28 sm:pt-32">
+      <div
+        className={`mx-auto grid max-w-6xl gap-x-16 px-5 gap-y-10 ${
+          classPhoto ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[1fr_1.4fr]"
+        }`}
+      >
+        {classPhoto ? (
+          <img
+            {...classPhoto}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full object-cover"
+          />
+        ) : (
+          <h2 className={h2}>{t("home.start.title")}</h2>
+        )}
+        <div>
+          {classPhoto && <h2 className={`mb-10 ${h2}`}>{t("home.start.title")}</h2>}
+          <ul>
+            {courses.map((c) => (
+              <li key={c.id} className="border-t-2 border-foreground">
                 <Link
-                  to={to}
-                  className="group flex items-center gap-3 rounded-lg px-2 py-2.5 font-semibold transition hover:bg-secondary hover:text-gold"
+                  to="/library/$slug"
+                  params={{ slug: c.slug }}
+                  className="group flex items-center gap-5 py-6"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-background text-gold transition group-hover:bg-gold-fill group-hover:text-on-gold">
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  {c.cover_image_url && (
+                    <img
+                      src={imageSrc(c.cover_image_url, 200)}
+                      alt=""
+                      width={80}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-20 w-20 shrink-0 rounded-lg object-cover"
+                    />
+                  )}
+                  <span className="min-w-0">
+                    <span className="block font-display text-2xl font-semibold leading-tight tracking-[-0.022em] transition group-hover:text-gold sm:text-[1.75rem]">
+                      {c.title}
+                    </span>
+                    <span className="mt-1.5 block text-lg text-muted-foreground">{line(c)}</span>
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                    {to === "/videos" && videosTabIsNew && (
-                      <NewRibbon hint={t("badge.new.tab", { days: NEW_WINDOW_DAYS })} />
-                    )}
-                    {to === "/podcast" && podcastIsNew && <NewRibbon />}
-                    <span className="whitespace-nowrap">{t(key)}</span>
-                  </span>
-                  <ChevronRight
-                    className="h-4 w-4 text-gold transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
                 </Link>
               </li>
             ))}
           </ul>
-        </aside>
-
-        <div className="min-w-0">
-          <SectionHead
-            eyebrow={t("home.newest.eyebrow")}
-            title={t("home.newest.title")}
-            action={
-              <Link to="/library" className="btn-ghost shrink-0 !py-2.5">
-                {t("home.newest.viewAll")}
-              </Link>
-            }
-          />
-          <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-6">
-            {newest.map((b) => (
-              <BookCard key={b.id} b={b} />
-            ))}
-          </div>
+          <Link
+            to="/courses"
+            className="inline-block py-2.5 underline underline-offset-4 !text-foreground"
+          >
+            {t("home.courses.viewAll")}
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
-function PremiumCourses({ courses }: { courses: Product[] }) {
+// Real reviews with a name on them. The section is not shown until there is one.
+function Reviews() {
   const { t } = useT();
-  if (courses.length === 0) return null;
+  const { data } = useSuspenseQuery(testimonialsQuery);
+  const reviews = namedReviews(data);
+  if (reviews.length === 0) return null;
   return (
-    <section className="section-gray py-20 sm:py-28">
+    <section className="pt-28 sm:pt-32">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow={t("home.courses.eyebrow")} title={t("home.courses.title")} />
-        <div className="mt-10">
-          <Slider
-            slideClass="basis-[82%] sm:basis-[46%] lg:basis-[40%]"
-            label={t("slider.courses")}
-            arrows
-          >
-            {courses.map((c) => (
-              <BookCard key={c.id} b={c} />
-            ))}
-          </Slider>
+        <h2 className={h2}>{t("home.voices.title")}</h2>
+        <div className="mt-12 grid gap-10 md:grid-cols-2">
+          {reviews.map((r) => (
+            <blockquote key={r.id}>
+              <Stars n={r.rating} />
+              <p className="mt-3 text-2xl leading-snug">{r.quote}</p>
+              <footer className="mt-3 text-lg text-muted-foreground">
+                {r.name}
+                {r.location ? `, ${r.location}` : ""}
+              </footer>
+            </blockquote>
+          ))}
         </div>
-        <div className="mt-10 text-center">
-          <Link to="/courses" className="btn-gold">
-            {t("home.courses.viewAll")}
+      </div>
+    </section>
+  );
+}
+
+function Price() {
+  const { t } = useT();
+  const [before, link, after] = t("home.price.notReady").split("*");
+  return (
+    <section className="section-gray mt-28 px-5 py-24 sm:mt-32 sm:py-28">
+      <div className="mx-auto max-w-4xl">
+        <h2 className={`text-center ${h2}`}>{t("home.price.title")}</h2>
+        <div className="mt-12 sm:mt-14">
+          <PricingPlans />
+        </div>
+        <p className="mt-8 text-center">
+          <Link to="/refunds" className="underline underline-offset-4 !text-foreground">
+            {t("home.price.promise")}
           </Link>
-        </div>
+        </p>
+        <p className="mt-6 text-center text-lg">
+          {before}
+          <Link to="/calculator" className="underline underline-offset-4 !text-foreground">
+            {link}
+          </Link>
+          {after}
+        </p>
       </div>
     </section>
   );
