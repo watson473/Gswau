@@ -209,7 +209,7 @@ function Footer() {
         </nav>
       </div>
 
-      <div className="border-t border-white/15">
+      <div className="border-t border-white/15 pb-[env(safe-area-inset-bottom)]">
         <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-white/60">
           {t("footer.copyright", { year: new Date().getFullYear() })}
         </p>

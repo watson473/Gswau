@@ -73,12 +73,12 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label={t("search.label")}
-      className="fixed inset-0 z-50 bg-foreground/25 px-4 pt-20 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 bg-foreground/25 px-4 pt-[calc(5rem+env(safe-area-inset-top))] backdrop-blur-sm sm:pt-[calc(6rem+env(safe-area-inset-top))]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="mx-auto flex max-h-[calc(100dvh-7rem)] max-w-2xl flex-col overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-cover">
+      <div className="mx-auto flex max-h-[calc(100dvh-7rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-2xl flex-col overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-cover">
         <div className="flex items-center gap-3 border-b border-border px-4">
           <Search className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
           <input

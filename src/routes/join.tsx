@@ -47,7 +47,7 @@ function Join() {
 
   // This page has no theme switch, so `.light` keeps it white whatever was chosen elsewhere.
   return (
-    <div className="light min-h-screen bg-background text-foreground">
+    <div className="light min-h-screen bg-background pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-foreground">
       <div className="mx-auto flex max-w-md flex-col items-center px-5 pb-20 pt-10 text-center">
         <Logo size={56} />
 
