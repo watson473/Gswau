@@ -15,11 +15,12 @@ import appCss from "../styles.css?url";
 import { Header } from "../components/SiteChrome";
 import { SiteFooter } from "../components/SiteFooter";
 import { MotionEffects } from "../components/MotionEffects";
+import { AppBackButton, InstallCard, ServiceWorker } from "../components/InstallApp";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { I18nProvider, defaultLocale, textDirection } from "@/i18n";
+import { I18nProvider, createTranslator, defaultLocale, textDirection } from "@/i18n";
 import { requestOrigin } from "@/lib/site-origin";
 import { shareMeta, siteJsonLd } from "@/lib/share";
-import { applyTheme, savedTheme, themeBootScript } from "@/lib/theme";
+import { THEME_COLORS, applyTheme, savedTheme, themeBootScript } from "@/lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -43,18 +44,22 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const offline = typeof navigator !== "undefined" && !navigator.onLine;
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    if (!offline) reportLovableError(error, { boundary: "tanstack_root_error_component" });
+  }, [error, offline]);
+  const t = createTranslator(defaultLocale);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {offline ? t("app.offlineTitle") : "This page didn't load"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {offline
+            ? t("app.offlineLine")
+            : "Something went wrong on our end. You can try refreshing or head back home."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -93,7 +98,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return {
       meta: [
         { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+        { name: "theme-color", content: THEME_COLORS.light },
+        { name: "apple-mobile-web-app-title", content: "GSWAU" },
         ...share.meta,
       ],
       links: [
@@ -110,6 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        { rel: "manifest", href: "/manifest.webmanifest" },
       ],
     };
   },
@@ -159,7 +167,9 @@ function RootComponent() {
     return (
       <QueryClientProvider client={queryClient}>
         <I18nProvider locale={defaultLocale}>
+          <ServiceWorker />
           <main className="font-sans">
+            <AppBackButton className="light absolute left-[calc(0.5rem+env(safe-area-inset-left))] top-[calc(0.5rem+env(safe-area-inset-top))] z-40" />
             <Outlet />
           </main>
         </I18nProvider>
@@ -180,6 +190,8 @@ function RootComponent() {
         </main>
         <MotionEffects />
         <SiteFooter />
+        <ServiceWorker />
+        <InstallCard />
       </I18nProvider>
     </QueryClientProvider>
   );

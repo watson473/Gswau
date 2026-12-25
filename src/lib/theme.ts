@@ -4,6 +4,9 @@ export const THEME_KEY = "gswau_theme";
 
 export type ThemeChoice = "light" | "dark";
 
+// The page background of each theme (see styles.css), for the phone's status bar.
+export const THEME_COLORS: Record<ThemeChoice, string> = { light: "#ffffff", dark: "#0d0d0e" };
+
 export function resolveTheme(saved: string | null): ThemeChoice {
   return saved === "dark" ? "dark" : "light";
 }
@@ -18,8 +21,9 @@ export function savedTheme(): ThemeChoice | null {
 }
 
 export function applyTheme(choice: ThemeChoice | null) {
-  const dark = resolveTheme(choice) === "dark";
-  document.documentElement.classList.toggle("dark", dark);
+  const theme = resolveTheme(choice);
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
 }
 
 // Runs in the document head, before first paint, so the page does not flash the wrong theme.

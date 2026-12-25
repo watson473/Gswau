@@ -164,6 +164,9 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    /* Pages reach the screen edges (viewport-fit=cover), so keep clear of a sideways notch. */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 }
 
@@ -186,6 +189,24 @@
   /* Cards are gray on a white page, and white inside a gray section. */
   --card: var(--card-raised);
   background-color: var(--surface);
+}
+/* Keeps a full-screen layer clear of the notch and the bottom bar. */
+@utility safe-pad {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+/* Shown only in the installed app, which has no browser buttons. */
+@utility app-only {
+  display: none;
+  @media (display-mode: standalone) {
+    display: grid;
+  }
+}
+/* Never shown in the installed app. */
+@utility browser-only {
+  @media (display-mode: standalone) {
+    display: none !important;
+  }
 }
 @utility shadow-cover {
   box-shadow: var(--shadow-cover);
@@ -318,11 +339,13 @@
 
 /* Flip book: sized so the pages fit the screen (one page on phones, an open spread on wider screens). */
 .flipbook-stage {
-  width: min(calc(100vw - 24px), calc((100dvh - 150px) * 0.667));
+  /* What the notch and bottom bar take away from the height. */
+  --bars: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  width: min(calc(100vw - 24px), calc((100dvh - 150px - var(--bars)) * 0.667));
 }
 @media (min-width: 768px) {
   .flipbook-stage {
-    width: min(calc(100vw - 140px), calc((100dvh - 120px) * 1.333));
+    width: min(calc(100vw - 140px), calc((100dvh - 120px - var(--bars)) * 1.333));
   }
 }
 .flip-page {

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import logo from "@/assets/brand/logo.webp";
 import wordmark from "@/assets/brand/wordmark.webp";
+import { AppBackButton, InstallMenuLink } from "@/components/InstallApp";
 import { SiteSearch } from "@/components/SiteSearch";
 import { calculatorConfig } from "@/lib/calculator.config";
 import { podcastName } from "@/lib/podcast";
@@ -103,11 +104,14 @@ export function Header() {
     </Link>
   );
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b pt-[env(safe-area-inset-top)] border-border bg-background/85 text-foreground backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-5">
-        <Link to="/" className="flex shrink-0 items-center" onClick={close}>
-          <Wordmark />
-        </Link>
+        <div className="flex shrink-0 items-center gap-1">
+          <AppBackButton className="-ml-2" />
+          <Link to="/" className="flex shrink-0 items-center" onClick={close}>
+            <Wordmark />
+          </Link>
+        </div>
         <nav aria-label={t("nav.main")} className="hidden items-center gap-6 text-sm lg:flex">
           {topLinks.map((n) => (
             <Link
@@ -159,9 +163,9 @@ export function Header() {
             id="mobile-nav"
             aria-label={t("nav.main")}
             inert={!open}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border"
+            className="max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto border-t border-border"
           >
-            <div className="mx-auto max-w-7xl px-5 py-2">
+            <div className="mx-auto max-w-7xl px-5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2">
               <ul>
                 {topLinks.map((n) => (
                   <li key={n.to}>
@@ -183,6 +187,7 @@ export function Header() {
                   {t("nav.admin")}
                 </Link>
               )}
+              <InstallMenuLink />
               <div className="mt-2 flex items-center justify-between border-t border-border py-3">
                 {account}
                 <ThemeToggle />

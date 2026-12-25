@@ -32,11 +32,12 @@ function AuthPage() {
   const target = safe(redirect);
 
   useEffect(() => {
-    // Accounts with two-step sign-in go to the code step before anything else.
+    // Accounts with two-step sign-in go to the code step before anything else. These replace the
+    // sign-in page, so going back afterwards does not bounce forward again.
     const go = async () => {
       const { needsCode } = await getMfaState();
-      if (needsCode) navigate({ to: "/mfa", search: { redirect: target } });
-      else navigate({ to: target });
+      if (needsCode) navigate({ to: "/mfa", search: { redirect: target }, replace: true });
+      else navigate({ to: target, replace: true });
     };
     supabase.auth.getUser().then(({ data }) => {
       if (data.user) void go();

@@ -332,5 +332,19 @@
   "home.courses.viewAll": "View all courses",
   "slider.courses": "Premium courses",
   "slider.previous": "Previous",
-  "slider.next": "Next"
+  "slider.next": "Next",
+  "app.get": "Get the app",
+  "app.cardTitle": "The GSWAU app",
+  "app.cardLine": "Add it to your home screen.",
+  "app.close": "Close",
+  "app.back": "Go back",
+  "app.iosTitle": "Add GSWAU to your iPhone",
+  "app.ios1": "Open www.gswau.com in Safari.",
+  "app.ios2": "Tap Share. If you don't see it, tap the three dots first.",
+  "app.ios3": "Scroll down and tap “Add to Home Screen”.",
+  "app.ios4": "Leave “Open as Web App” on if you see it, then tap Add.",
+  "app.iosNote": "You may need to sign in once inside the app.",
+  "app.iosDone": "Got it",
+  "app.offlineTitle": "You are offline",
+  "app.offlineLine": "Check your connection, then try again."
 }
