@@ -23,8 +23,8 @@ import { shelfBooks } from "@/lib/shelf";
 
 // Photos for "what members get" and the courses. Pexels and Unsplash: free to use, no credit needed.
 // listen: https://www.pexels.com/photo/6700117/
-// learn:  https://www.pexels.com/photo/7584771/
-// raise:  https://www.pexels.com/photo/32351038/
+// learn:  https://www.pexels.com/photo/4963002/
+// raise:  https://www.pexels.com/photo/20302333/
 // class:  https://unsplash.com/photos/x1UvHQ-OWvw
 import classSmall from "@/assets/home/class-720.webp";
 import classLarge from "@/assets/home/class-1200.webp";
