@@ -1,52 +1,57 @@
-// The three small moving pictures above "what members get". Decoration only.
-const beats = [
-  30, 54, 78, 44, 90, 62, 36, 72, 96, 58, 40, 84, 66, 30, 74, 92, 50, 34, 68, 46, 80, 38,
-];
-const steps = [26, 38, 50, 64, 80, 96];
+// The three small moving signs on the "what members get" photos. Decoration only.
+const beats = [14, 24, 18, 28, 12];
+const steps = [9, 15, 21, 28];
 
 export function SoundBars() {
   return (
-    <div aria-hidden="true" className="flex h-24 items-center gap-[5px]">
+    <span aria-hidden="true" className="flex h-7 items-center gap-[3px]">
       {beats.map((h, i) => (
         <span
           key={i}
-          className="home-beat block w-1.5 rounded-full bg-foreground"
+          className="home-beat block w-[3px] rounded-full bg-on-gold"
           style={{ height: h, animationDelay: `${-((i * 37) % 11) / 10}s` }}
         />
       ))}
-    </div>
+    </span>
   );
 }
 
 export function PlayRing() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 96 96" className="h-24 w-24">
-      <circle cx="48" cy="48" r="40" fill="none" strokeWidth="7" className="stroke-border" />
+    <svg aria-hidden="true" viewBox="0 0 96 96" className="h-9 w-9">
       <circle
         cx="48"
         cy="48"
         r="40"
         fill="none"
-        strokeWidth="7"
+        strokeWidth="6"
+        className="stroke-on-gold opacity-25"
+      />
+      <circle
+        cx="48"
+        cy="48"
+        r="40"
+        fill="none"
+        strokeWidth="6"
         strokeDasharray="251.3"
         transform="rotate(-90 48 48)"
-        className="home-ring stroke-gold-fill"
+        className="home-ring stroke-on-gold"
       />
-      <path d="M40 33L64 48L40 63Z" className="fill-foreground" />
+      <path d="M39 31L67 48L39 65Z" className="fill-on-gold" />
     </svg>
   );
 }
 
 export function RisingPrices() {
   return (
-    <div aria-hidden="true" className="flex h-24 items-end gap-2">
+    <span aria-hidden="true" className="flex h-7 items-end gap-[3px]">
       {steps.map((h, i) => (
         <span
           key={h}
-          className={`home-grow block w-6 ${i === steps.length - 1 ? "bg-gold-fill" : "bg-foreground"}`}
+          className="home-grow block w-[5px] rounded-[1px] bg-on-gold"
           style={{ height: h, animationDelay: `${i * 0.14}s` }}
         />
       ))}
-    </div>
+    </span>
   );
 }

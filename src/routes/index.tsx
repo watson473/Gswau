@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { bookCount, formatPlanAmount, membershipPrices } from "@/lib/catalog";
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/lib/catalog.functions";
 import { BookShelf } from "@/components/BookShelf";
 import { Stars } from "@/components/Cards";
+import { GoldText } from "@/components/GoldText";
 import { PlayRing, RisingPrices, SoundBars } from "@/components/HomeMotifs";
 import { PricingPlans } from "@/components/Pricing";
 import { useAuth } from "@/hooks/useAuth";
@@ -19,6 +20,17 @@ import { imageSrc } from "@/lib/display";
 import { namedReviews } from "@/lib/reviews";
 import { originFromMatches, shareMeta } from "@/lib/share";
 import { shelfBooks } from "@/lib/shelf";
+
+// Photos for "what members get", cropped square. Pexels License: free to use, no credit needed.
+// listen: https://www.pexels.com/photo/6700117/
+// learn:  https://www.pexels.com/photo/7584771/
+// raise:  https://www.pexels.com/photo/32351038/
+import listenSmall from "@/assets/home/listen-720.webp";
+import listenLarge from "@/assets/home/listen-1200.webp";
+import learnSmall from "@/assets/home/learn-720.webp";
+import learnLarge from "@/assets/home/learn-1200.webp";
+import raiseSmall from "@/assets/home/raise-720.webp";
+import raiseLarge from "@/assets/home/raise-1200.webp";
 
 const t0 = createTranslator(defaultLocale);
 
@@ -122,35 +134,68 @@ function WhatMembersGet({ books, courses }: { books: number; courses: number }) 
   const { data: lessons } = useSuspenseQuery(lessonCountQuery);
   const items = [
     {
-      key: "audiobooks",
-      picture: <SoundBars />,
+      link: { to: "/library" },
+      photo: { small: listenSmall, large: listenLarge },
+      sign: <SoundBars />,
+      label: t("home.get.audiobooks.label"),
       title: t("home.get.audiobooks", { count: books }),
       line: t("home.get.audiobooks.line"),
     },
     {
-      key: "courses",
-      picture: <PlayRing />,
+      link: { to: "/courses" },
+      photo: { small: learnSmall, large: learnLarge },
+      sign: <PlayRing />,
+      label: t("home.get.courses.label"),
       title: t("home.get.courses", { count: courses }),
       line: t("home.get.courses.line", { count: lessons }),
     },
     {
-      key: "priceShift",
-      picture: <RisingPrices />,
+      link: { to: "/library/$slug", params: { slug: "the-price-shift-course" } },
+      photo: { small: raiseSmall, large: raiseLarge },
+      sign: <RisingPrices />,
+      label: t("home.get.priceShift.label"),
       title: t("home.get.priceShift"),
       line: t("home.get.priceShift.line"),
     },
-  ];
+  ] satisfies ({ link: LinkProps } & Record<string, unknown>)[];
   return (
     <section className="pt-24 sm:pt-28">
       <div className="mx-auto max-w-6xl px-5">
-        <h2 className={`max-w-[720px] ${h2}`}>{t("home.get.title")}</h2>
-        <div className="mt-12 grid gap-10 sm:mt-14 md:grid-cols-3">
+        <h2 className={`max-w-[720px] text-balance ${h2}`}>
+          <GoldText text={t("home.get.title")} />
+        </h2>
+        <div className="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-3 sm:gap-4 lg:gap-6">
           {items.map((item) => (
-            <div key={item.key} className="border-t-2 border-foreground pt-7">
-              {item.picture}
-              <h3 className="mt-6 text-[1.75rem] font-semibold leading-tight">{item.title}</h3>
-              <p className="mt-2 text-lg text-muted-foreground">{item.line}</p>
-            </div>
+            <Link
+              key={item.title}
+              {...item.link}
+              className="tile group flex flex-col overflow-hidden rounded-2xl"
+            >
+              {/* The photo sits beside the words that say the same thing, so it needs no alt text. */}
+              <div className="overflow-hidden">
+                <img
+                  src={item.photo.large}
+                  srcSet={`${item.photo.small} 720w, ${item.photo.large} 1200w`}
+                  sizes="(min-width: 1152px) 355px, (min-width: 640px) 31vw, calc(100vw - 40px)"
+                  alt=""
+                  width={1200}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                />
+              </div>
+              <div className="relative flex-1 px-5 pb-7 pt-10 lg:px-7 lg:pb-8 lg:pt-11">
+                <span className="absolute -top-8 left-5 grid h-16 w-16 place-items-center rounded-full bg-gold-fill ring-4 ring-card lg:left-7">
+                  {item.sign}
+                </span>
+                <span className="eyebrow block text-gold">{item.label}</span>
+                <h3 className="mt-2 text-2xl font-semibold leading-tight transition group-hover:text-gold lg:text-[1.75rem]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-muted-foreground lg:text-lg">{item.line}</p>
+              </div>
+            </Link>
           ))}
         </div>
       </div>
