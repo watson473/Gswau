@@ -21,10 +21,13 @@ import { namedReviews } from "@/lib/reviews";
 import { originFromMatches, shareMeta } from "@/lib/share";
 import { shelfBooks } from "@/lib/shelf";
 
-// Photos for "what members get", cropped square. Pexels License: free to use, no credit needed.
+// Photos for "what members get" and the courses. Pexels and Unsplash: free to use, no credit needed.
 // listen: https://www.pexels.com/photo/6700117/
 // learn:  https://www.pexels.com/photo/7584771/
 // raise:  https://www.pexels.com/photo/32351038/
+// class:  https://unsplash.com/photos/x1UvHQ-OWvw
+import classSmall from "@/assets/home/class-720.webp";
+import classLarge from "@/assets/home/class-1200.webp";
 import listenSmall from "@/assets/home/listen-720.webp";
 import listenLarge from "@/assets/home/listen-1200.webp";
 import learnSmall from "@/assets/home/learn-720.webp";
@@ -33,10 +36,6 @@ import raiseSmall from "@/assets/home/raise-720.webp";
 import raiseLarge from "@/assets/home/raise-1200.webp";
 
 const t0 = createTranslator(defaultLocale);
-
-// The photo beside the courses. It must be a real photo that needs no credit. The section is laid
-// out without a photo until one is set here.
-const classPhoto: { src: string; alt: string; width: number; height: number } | null = null;
 
 const courseCount = (products: Product[]) => products.filter((p) => p.type === "course").length;
 
@@ -214,23 +213,20 @@ function StartWithACourse({ courses }: { courses: Product[] }) {
   };
   return (
     <section className="pt-28 sm:pt-32">
-      <div
-        className={`mx-auto grid max-w-6xl gap-x-16 px-5 gap-y-10 ${
-          classPhoto ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[1fr_1.4fr]"
-        }`}
-      >
-        {classPhoto ? (
-          <img
-            {...classPhoto}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[16/10] w-full object-cover"
-          />
-        ) : (
-          <h2 className={h2}>{t("home.start.title")}</h2>
-        )}
+      <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 px-5 lg:grid-cols-2 lg:items-center">
+        <img
+          src={classLarge}
+          srcSet={`${classSmall} 720w, ${classLarge} 1200w`}
+          sizes="(min-width: 1152px) 524px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
+          alt={t("home.start.photoAlt")}
+          width={1200}
+          height={960}
+          loading="lazy"
+          decoding="async"
+          className="w-full rounded-2xl"
+        />
         <div>
-          {classPhoto && <h2 className={`mb-10 ${h2}`}>{t("home.start.title")}</h2>}
+          <h2 className={`mb-10 ${h2}`}>{t("home.start.title")}</h2>
           <ul>
             {courses.map((c) => (
               <li key={c.id} className="border-t-2 border-foreground">
