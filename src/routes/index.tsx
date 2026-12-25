@@ -25,9 +25,9 @@ import { shelfBooks } from "@/lib/shelf";
 // listen: https://www.pexels.com/photo/6700117/
 // learn:  https://www.pexels.com/photo/7584771/
 // raise:  https://www.pexels.com/photo/32351038/
-// barbers: https://www.pexels.com/photo/7697429/
-import barbersSmall from "@/assets/home/barbers-720.webp";
-import barbersLarge from "@/assets/home/barbers-1200.webp";
+// barber: https://www.pexels.com/photo/7697287/
+import barberSmall from "@/assets/home/barber-720.webp";
+import barberLarge from "@/assets/home/barber-1200.webp";
 import listenSmall from "@/assets/home/listen-720.webp";
 import listenLarge from "@/assets/home/listen-1200.webp";
 import learnSmall from "@/assets/home/learn-720.webp";
@@ -214,17 +214,16 @@ function StartWithACourse({ courses }: { courses: Product[] }) {
   return (
     <section className="pt-28 sm:pt-32">
       <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 px-5 lg:grid-cols-2 lg:items-center">
-        {/* A touch darker, so the bright window does not melt into the white page. */}
         <img
-          src={barbersLarge}
-          srcSet={`${barbersSmall} 720w, ${barbersLarge} 1200w`}
+          src={barberLarge}
+          srcSet={`${barberSmall} 720w, ${barberLarge} 1200w`}
           sizes="(min-width: 1152px) 524px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
           alt={t("home.start.photoAlt")}
           width={1200}
           height={960}
           loading="lazy"
           decoding="async"
-          className="w-full rounded-2xl brightness-[.92]"
+          className="w-full rounded-2xl"
         />
         <div>
           <h2 className={`mb-10 ${h2}`}>{t("home.start.title")}</h2>
