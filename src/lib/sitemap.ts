@@ -6,6 +6,7 @@ export const publicPaths = [
   "/programs",
   "/pricing",
   "/calculator",
+  "/free-price-course",
   "/podcast",
   "/videos",
   "/library",

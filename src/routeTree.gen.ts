@@ -17,6 +17,7 @@ import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as CoachingRouteImport } from './routes/coaching'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FreePriceCourseRouteImport } from './routes/free-price-course'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -79,6 +80,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreePriceCourseRoute = FreePriceCourseRouteImport.update({
+  id: '/free-price-course',
+  path: '/free-price-course',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JoinRoute = JoinRouteImport.update({
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/free-price-course': typeof FreePriceCourseRoute
   '/join': typeof JoinRoute
   '/membership': typeof MembershipRoute
   '/pricing': typeof PricingRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/free-price-course': typeof FreePriceCourseRoute
   '/join': typeof JoinRoute
   '/membership': typeof MembershipRoute
   '/pricing': typeof PricingRoute
@@ -280,6 +288,7 @@ export interface FileRoutesById {
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/free-price-course': typeof FreePriceCourseRoute
   '/join': typeof JoinRoute
   '/membership': typeof MembershipRoute
   '/pricing': typeof PricingRoute
@@ -315,6 +324,7 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/contact'
     | '/faq'
+    | '/free-price-course'
     | '/join'
     | '/membership'
     | '/pricing'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/contact'
     | '/faq'
+    | '/free-price-course'
     | '/join'
     | '/membership'
     | '/pricing'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/contact'
     | '/faq'
+    | '/free-price-course'
     | '/join'
     | '/membership'
     | '/pricing'
@@ -417,6 +429,7 @@ export interface RootRouteChildren {
   CoachingRoute: typeof CoachingRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  FreePriceCourseRoute: typeof FreePriceCourseRoute
   JoinRoute: typeof JoinRoute
   MembershipRoute: typeof MembershipRoute
   PricingRoute: typeof PricingRoute
@@ -494,6 +507,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-price-course': {
+      id: '/free-price-course'
+      path: '/free-price-course'
+      fullPath: '/free-price-course'
+      preLoaderRoute: typeof FreePriceCourseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/join': {
@@ -704,6 +724,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoachingRoute: CoachingRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  FreePriceCourseRoute: FreePriceCourseRoute,
   JoinRoute: JoinRoute,
   MembershipRoute: MembershipRoute,
   PricingRoute: PricingRoute,

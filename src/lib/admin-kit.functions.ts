@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { miniCourseKitTag, miniCourseSource } from "./mini-course";
 import { assertAdmin } from "./admin-gumroad.functions";
 
 const emailInput = z.object({ email: z.string().trim().toLowerCase().email().max(255) });
@@ -17,6 +18,7 @@ export const checkKit = createServerFn({ method: "POST" })
   });
 
 // Admin > Email list: sends one email to Kit now and reports Kit's answer, errors included.
+// An email that signed up through the free mini course gets its tag too.
 export const sendToKit = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => emailInput.parse(d))
@@ -24,7 +26,14 @@ export const sendToKit = createServerFn({ method: "POST" })
     await assertAdmin(context);
     const { addToKit } = await import("./kit.server");
     try {
-      return { result: await addToKit(data.email, new URL(getRequest().url).origin) };
+      const { count } = await context.supabase
+        .from("leads")
+        .select("id", { count: "exact", head: true })
+        .eq("email", data.email)
+        .eq("source", miniCourseSource);
+      const origin = new URL(getRequest().url).origin;
+      const extras = count ? { tagName: miniCourseKitTag } : undefined;
+      return { result: await addToKit(data.email, origin, undefined, extras) };
     } catch (err) {
       return { result: `failed: ${err instanceof Error ? err.message : String(err)}` };
     }

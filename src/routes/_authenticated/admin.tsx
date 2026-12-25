@@ -1071,6 +1071,7 @@ function KitCheck() {
             ? `${r.email} is on Kit, state: ${r.subscriber.state} (added ${new Date(r.subscriber.created_at).toLocaleString()}).`
             : `${r.email} is not on Kit.`,
         );
+      if (r.subscriber) out.push(`Tags: ${r.tags?.length ? r.tags.join(", ") : "none"}.`);
       return out;
     });
   const send = () => run(async () => [`Kit: ${(await sendToKit({ data: { email } })).result}`]);
@@ -1135,10 +1136,10 @@ function Leads() {
       </div>
       <ul className="mt-6 divide-y divide-border text-sm">
         {data.map((l) => (
-          <li key={l.id} className="flex justify-between py-2">
-            <span>{l.email}</span>
+          <li key={l.id} className="flex flex-wrap justify-between gap-x-4 py-2">
+            <span className="break-all">{l.email}</span>
             <span className="text-muted-foreground">
-              {new Date(l.created_at).toLocaleDateString()}
+              {l.source} · {new Date(l.created_at).toLocaleString()}
             </span>
           </li>
         ))}
